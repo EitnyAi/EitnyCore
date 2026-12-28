@@ -185,7 +185,7 @@ describe('wireManagedContainers on Windows (change add-tensorrt-llm-windows, tas
     },
   })
 
-  it('nothing before Atomic Chat’s distribution exists', async () => {
+  it('nothing before EitnyChat’s distribution exists', async () => {
     expect(
       await wireManagedContainers({
         platform: 'win32',

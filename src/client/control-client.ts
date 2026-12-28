@@ -211,11 +211,7 @@ export class CoreClient {
         },
       })
     } catch (e) {
-      throw new AtomicCoreError(
-        'CORE_NOT_RUNNING',
-        'Cannot reach the Atomic Chat core.',
-        (e as Error).message
-      )
+      throw new AtomicCoreError('CORE_NOT_RUNNING', 'Cannot reach the EitnyChat core.', (e as Error).message)
     }
     const text = await res.text()
     const body = text ? (JSON.parse(text) as Record<string, unknown>) : {}
@@ -613,14 +609,14 @@ export class CoreClient {
     if (snapshot.protocol !== CONTROL_PROTOCOL_VERSION) {
       throw new AtomicCoreError(
         'CORE_PROTOCOL_MISMATCH',
-        'The running Atomic Chat core speaks a different control protocol.',
+        'The running EitnyChat core speaks a different control protocol.',
         `core protocol ${snapshot.protocol} (version ${snapshot.version}), this build expects ${CONTROL_PROTOCOL_VERSION}`
       )
     }
     if (snapshot.version !== CORE_VERSION || (expectedScope && snapshot.owner_scope !== expectedScope))
       throw new AtomicCoreError(
         'CORE_PROTOCOL_MISMATCH',
-        'The running Atomic Chat core has a different version or ownership scope.',
+        'The running EitnyChat core has a different version or ownership scope.',
         `running ${snapshot.version}/${snapshot.owner_scope ?? 'legacy'}, expected ${CORE_VERSION}/${expectedScope ?? 'any'}`
       )
     return snapshot
@@ -1093,7 +1089,7 @@ export class CoreClient {
   /**
    * Where the managed engines' models go on this machine and how much room is left (spec
    * `managed-model-store`): download, check and write `model.yml` only under `root`. On Windows that is
-   * a `\\wsl.localhost\…` path; before Atomic Chat's distribution exists the answer is 422
+   * a `\\wsl.localhost\…` path; before EitnyChat's distribution exists the answer is 422
    * `MANAGED_ADAPTER_UNAVAILABLE`, and where no managed provider is offered 404 `PROVIDER_NOT_FOUND`.
    */
   managedModelLocation(): Promise<ManagedModelLocation> {

@@ -8,8 +8,8 @@ afterEach(async () => {
 })
 
 const OLD_BLOCK =
-  "# Atomic Chat - OpenHands Config\nexport LLM_MODEL='openai/m'\n" +
-  "export LLM_BASE_URL='http://127.0.0.1:1337/v1'\nexport LLM_API_KEY='atomic'\n\n# Atomic Chat - OpenHands Config\n"
+  "# EitnyChat - OpenHands Config\nexport LLM_MODEL='openai/m'\n" +
+  "export LLM_BASE_URL='http://127.0.0.1:1337/v1'\nexport LLM_API_KEY='atomic'\n\n# EitnyChat - OpenHands Config\n"
 
 describe('configuring OpenHands', () => {
   it('persists nothing: the variables go on the process launch starts', async () => {

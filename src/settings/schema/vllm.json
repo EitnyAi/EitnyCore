@@ -26,7 +26,7 @@
   {
     "key": "max_output_tokens",
     "title": "Max Output Tokens",
-    "description": "Longest reply per request. Atomic Chat caps each request's max_tokens to this value on its way to the model; it is not an engine setting. Must be less than the context length. Applies from the next model load.",
+    "description": "Longest reply per request. EitnyChat caps each request's max_tokens to this value on its way to the model; it is not an engine setting. Must be less than the context length. Applies from the next model load.",
     "controllerType": "input",
     "controllerProps": {
       "value": 4096,
@@ -39,7 +39,7 @@
   {
     "key": "max_num_seqs",
     "title": "Parallel Requests",
-    "description": "How many requests the engine serves at once (chat, agent and API together); more wait in a queue. 0 = automatic: 2 when the card has room for them at the chosen context, else 1. Atomic Chat reserves KV cache memory for that many full contexts unless a KV cache size is set. Applies from the next model load.",
+    "description": "How many requests the engine serves at once (chat, agent and API together); more wait in a queue. 0 = automatic: 2 when the card has room for them at the chosen context, else 1. EitnyChat reserves KV cache memory for that many full contexts unless a KV cache size is set. Applies from the next model load.",
     "controllerType": "input",
     "controllerProps": {
       "value": 0,
@@ -65,7 +65,7 @@
   {
     "key": "gpu_memory_utilization",
     "title": "GPU Memory Share",
-    "description": "The share of the card's memory vLLM may take, from 0 to 1. 0 is auto: Atomic Chat gives vLLM what is free on the card right before the model starts, less 1.5 GB for vLLM's own start-up and other programs. vLLM refuses to start when the card has less free memory than this share. Applies from the next model load.",
+    "description": "The share of the card's memory vLLM may take, from 0 to 1. 0 is auto: EitnyChat gives vLLM what is free on the card right before the model starts, less 1.5 GB for vLLM's own start-up and other programs. vLLM refuses to start when the card has less free memory than this share. Applies from the next model load.",
     "controllerType": "input",
     "controllerProps": {
       "value": 0,
@@ -156,7 +156,7 @@
   {
     "key": "cpu_offload_gb",
     "title": "CPU Offload (GB)",
-    "description": "Keeps this many GB of the model's weights in system memory instead of on the card, so a model slightly larger than the card fits, at a large speed cost: they cross PCIe on every step. Atomic Chat counts only the rest of the weights against the card. 0 keeps every weight on the card. Applies from the next model load.",
+    "description": "Keeps this many GB of the model's weights in system memory instead of on the card, so a model slightly larger than the card fits, at a large speed cost: they cross PCIe on every step. EitnyChat counts only the rest of the weights against the card. 0 keeps every weight on the card. Applies from the next model load.",
     "controllerType": "input",
     "controllerProps": {
       "value": 0,

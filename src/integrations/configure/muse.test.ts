@@ -17,8 +17,8 @@ describe('configuring Muse Code', () => {
   it('keeps an unrelated META_ export, which older releases deleted', async () => {
     home = await makeAgentHome()
     const rc =
-      "export META_LLAMA_HOME='/opt/llama'\n# Atomic Chat - Muse Code Config\nexport META_API_KEY='atomic'\n\n" +
-      '# Atomic Chat - Muse Code Config\n'
+      "export META_LLAMA_HOME='/opt/llama'\n# EitnyChat - Muse Code Config\nexport META_API_KEY='atomic'\n\n" +
+      '# EitnyChat - Muse Code Config\n'
     await home.seed('.zshenv', rc)
     await configureMuse(agentInput(home.fs))
     expect(await home.read('.zshenv')).toBe("export META_LLAMA_HOME='/opt/llama'\n")

@@ -15,12 +15,9 @@ export function qwenPrompt(
   if (!isRecord(raw) || !Array.isArray(raw.messages))
     throw invalidRequest('Expected chat messages.', 'messages')
   if (chat.tools && !caps.tools)
-    throw invalidRequest('This Atomic Engine build does not support tools.', 'tools')
+    throw invalidRequest('This Eitny Engine build does not support tools.', 'tools')
   if (chat.responseFormat)
-    throw invalidRequest(
-      'This Atomic Engine protocol does not support constrained output.',
-      'response_format'
-    )
+    throw invalidRequest('This Eitny Engine protocol does not support constrained output.', 'response_format')
   const kwargs = isRecord(raw.chat_template_kwargs) ? raw.chat_template_kwargs : {}
   const requested = kwargs.reasoning_effort ?? raw.reasoning_effort
   const effort =

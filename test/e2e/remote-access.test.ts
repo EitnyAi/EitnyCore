@@ -369,7 +369,7 @@ describe.skipIf(!existsSync(APP_BIN) || process.platform === 'win32')('the remot
     expect(existsSync(join(dataFolder, 'atomic-core', 'remote-access-tunnel.json'))).toBe(false)
   }, 30_000)
 
-  it('consumes the journal Atomic Chat 2.0.40 left at the data root', async () => {
+  it('consumes the journal EitnyChat 2.0.40 left at the data root', async () => {
     // A pid that is certainly not a running tunnel: our own, which is not named `cloudflared`.
     const legacy = join(dataFolder, 'remote-access-tunnel.json')
     await mkdir(dataFolder, { recursive: true })

@@ -598,7 +598,7 @@ export class AtomicCore {
 
   private assertRunning(): void {
     if (this.lifecycle !== 'running') {
-      throw new AtomicCoreError('CORE_NOT_RUNNING', 'The Atomic Chat core is stopping or has stopped.')
+      throw new AtomicCoreError('CORE_NOT_RUNNING', 'The EitnyChat core is stopping or has stopped.')
     }
   }
 }

@@ -29,7 +29,7 @@ import { registerWriter } from './registry.js'
 
 /** Our provider's `name`; Copilot addresses the model as `atomic-chat/<model id>`. */
 export const COPILOT_PROVIDER_NAME = 'atomic-chat'
-const LEGACY_MARKER = '# Atomic Chat - Copilot CLI Config'
+const LEGACY_MARKER = '# EitnyChat - Copilot CLI Config'
 /** Every rc file an earlier release could have written to. */
 const LEGACY_RC_FILES = ['.zshenv', '.bash_profile', '.bashrc']
 

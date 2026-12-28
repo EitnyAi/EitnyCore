@@ -31,7 +31,7 @@ export async function readControlToken(layout: DataLayout): Promise<string> {
     if (e.code === 'ENOENT')
       throw new AtomicCoreError(
         'CORE_NOT_RUNNING',
-        'No Atomic Chat core control token in this data folder.',
+        'No EitnyChat core control token in this data folder.',
         layout.core.controlToken
       )
     throw new AtomicCoreError('IO_ERROR', 'Cannot read the core control token.', e.message)

@@ -1,5 +1,5 @@
 /**
- * Keeping Atomic Chat's distribution running while something needs it (change
+ * Keeping EitnyChat's distribution running while something needs it (change
  * `add-tensorrt-llm-windows`, task 2.7, design D8; spec "Дистрибутив удерживается, пока он нужен").
  * WSL stops an idle distribution on its own (`instanceIdleTimeout`, 15 s by default), and systemd
  * services do not reliably keep it up (microsoft/WSL#13416); an attached `wsl.exe -d <name> --exec sleep

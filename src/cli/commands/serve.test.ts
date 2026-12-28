@@ -199,7 +199,7 @@ describe('serve --provider atomic-engine', () => {
   it('refuses flags that bypass a qualified engine or GGUF', async () => {
     await expect(serveCommand(['--provider', 'mlx', '--dspark', ...folder()], io())).rejects.toMatchObject({
       code: 'INVALID_ARGUMENT',
-      message: expect.stringContaining('Atomic Engine'),
+      message: expect.stringContaining('Eitny Engine'),
     })
     await expect(
       serveCommand(['--provider', 'atomic-engine', 'qwen', '--bin', '/tmp/unqualified', ...folder()], io())

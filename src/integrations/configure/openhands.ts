@@ -10,6 +10,6 @@ import { legacyEnvAgentWriter } from './legacy-env-block.js'
 import type { ConfigureWriter } from './registry.js'
 import { registerWriter } from './registry.js'
 
-export const configureOpenhands: ConfigureWriter = legacyEnvAgentWriter('# Atomic Chat - OpenHands Config')
+export const configureOpenhands: ConfigureWriter = legacyEnvAgentWriter('# EitnyChat - OpenHands Config')
 
 registerWriter('openhands', configureOpenhands)

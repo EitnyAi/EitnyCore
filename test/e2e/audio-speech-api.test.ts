@@ -128,7 +128,7 @@ describe.skipIf(!existsSync(BIN) || process.platform === 'win32')('the speech fa
     expect(nothing.status).toBe(503)
     expect(await nothing.json()).toEqual({
       error: {
-        message: 'No speech model loaded. Load a speech model in Atomic Chat first.',
+        message: 'No speech model loaded. Load a speech model in EitnyChat first.',
         type: 'server_error',
         param: null,
         code: 'model_not_loaded',
@@ -142,7 +142,7 @@ describe.skipIf(!existsSync(BIN) || process.platform === 'win32')('the speech fa
       error: {
         code: 'model_not_loaded',
         message:
-          'The loaded audio model (ACE-Step 1.5 Turbo) makes music, not speech. Load a speech model in Atomic Chat first.',
+          'The loaded audio model (ACE-Step 1.5 Turbo) makes music, not speech. Load a speech model in EitnyChat first.',
       },
     })
     // Nothing ran: the music model made no clip.

@@ -26,7 +26,7 @@
   {
     "key": "max_output_tokens",
     "title": "Max Output Tokens",
-    "description": "Longest reply per request. Atomic Chat caps each request's max_tokens to this value on its way to the model; it is not an engine setting. Must be less than the context length. Applies from the next model load.",
+    "description": "Longest reply per request. EitnyChat caps each request's max_tokens to this value on its way to the model; it is not an engine setting. Must be less than the context length. Applies from the next model load.",
     "controllerType": "input",
     "controllerProps": {
       "value": 4096,
@@ -52,7 +52,7 @@
   {
     "key": "mem_fraction_static",
     "title": "GPU Memory Share",
-    "description": "The share of the card's free memory SGLang keeps for the model weights and the KV cache, from 0 to 1; the rest is its room for activations and CUDA graphs. 0 is auto: Atomic Chat measures the card right before the model starts and leaves SGLang about 2 GB of that room. Applies from the next model load.",
+    "description": "The share of the card's free memory SGLang keeps for the model weights and the KV cache, from 0 to 1; the rest is its room for activations and CUDA graphs. 0 is auto: EitnyChat measures the card right before the model starts and leaves SGLang about 2 GB of that room. Applies from the next model load.",
     "controllerType": "input",
     "controllerProps": {
       "value": 0,

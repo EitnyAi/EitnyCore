@@ -117,7 +117,7 @@ const freshGuest = (): FakeWslGuest => {
   return guest
 }
 
-/** The same machine with WSL 2.4.4 and the user's own Ubuntu as default, before Atomic Chat's import. */
+/** The same machine with WSL 2.4.4 and the user's own Ubuntu as default, before EitnyChat's import. */
 const wslWindows = (): FakeWindowsMachine => ({
   ...freshWindows(),
   wsl: {
@@ -131,7 +131,7 @@ const wslWindows = (): FakeWindowsMachine => ({
   virtualization: { firmware: false, hypervisor: true },
 })
 
-/** After the import: Atomic Chat's own distribution registered and recorded, its guest ready. */
+/** After the import: EitnyChat's own distribution registered and recorded, its guest ready. */
 const importedWindows = (guest: FakeWslGuest = readyGuest()): FakeWindowsMachine => {
   const machine = wslWindows()
   return {

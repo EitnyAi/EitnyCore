@@ -1018,7 +1018,7 @@ it.skipIf(!existsSync(BIN) || process.platform !== 'darwin' || process.arch !== 
 )
 
 it.skipIf(!existsSync(BIN) || process.platform !== 'darwin' || process.arch !== 'arm64')(
-  'refreshes extra quants for an installed Atomic Engine without replacing its release',
+  'refreshes extra quants for an installed Eitny Engine without replacing its release',
   async () => {
     const release = atomicFixture.releases[0]!
     const variant = release.variants[0]!
@@ -1062,7 +1062,7 @@ it.skipIf(!existsSync(BIN) || process.platform !== 'darwin' || process.arch !== 
   }
 )
 
-it('exposes an unpublished Atomic Engine manifest and refuses a GGUF load without an engine', async () => {
+it('exposes an unpublished Eitny Engine manifest and refuses a GGUF load without an engine', async () => {
   const manifest = join(dataFolder, 'atomic-engine.json')
   await writeFile(manifest, JSON.stringify({ schema_version: 1, releases: [] }))
   const { ready } = await core.startDaemon(dataFolder, daemons, [], {

@@ -116,7 +116,7 @@ export function dshRouteNode(
 ): YamlMapping {
   const window = knownWindow(contextLength)
   return {
-    displayName: 'Atomic Chat',
+    displayName: 'EitnyChat',
     api: 'openai-completions',
     baseURL: apiUrl,
     ...(withKey ? { apiKeyEnv: KEY_ENV } : {}),
@@ -224,8 +224,8 @@ function parsePatch(text: string, path: string): PatchDoc {
     if (hasYamlTag(text)) {
       throw new AtomicCoreError(
         'IO_ERROR',
-        `${path} uses \`!!js\` expressions in a layout Atomic Chat cannot edit without losing them. ` +
-          "Add the Atomic Chat provider in DeepSeek Harness's Settings → Models instead."
+        `${path} uses \`!!js\` expressions in a layout EitnyChat cannot edit without losing them. ` +
+          "Add the EitnyChat provider in DeepSeek Harness's Settings → Models instead."
       )
     }
     return {
@@ -280,7 +280,7 @@ function editRow(doc: PatchDoc, index: number, path: string): YamlMapping {
   if (row.text !== undefined && hasYamlTag(row.text)) {
     throw new AtomicCoreError(
       'IO_ERROR',
-      `The \`${String(row.value['id'])}\` patch in ${path} uses \`!!js\` expressions Atomic Chat cannot keep. ` +
+      `The \`${String(row.value['id'])}\` patch in ${path} uses \`!!js\` expressions EitnyChat cannot keep. ` +
         "Edit it in DeepSeek Harness's Settings instead."
     )
   }

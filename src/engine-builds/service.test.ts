@@ -2550,7 +2550,7 @@ it.each(['linux', 'windows'])(
   }
 )
 
-it('installs the Atomic Engine executable, preserves the active build on a bad update and then activates a qualified rebuild', async () => {
+it('installs the Eitny Engine executable, preserves the active build on a bad update and then activates a qualified rebuild', async () => {
   const h = harness({
     strataHardware: async () => ({
       os: 'macos',

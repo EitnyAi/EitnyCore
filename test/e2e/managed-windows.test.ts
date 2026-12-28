@@ -1,6 +1,6 @@
 /**
  * The managed container runtime on Windows through the compiled binary (change
- * `add-tensorrt-llm-windows`, task 2.10): Atomic Chat's own WSL distribution, set up from a machine
+ * `add-tensorrt-llm-windows`, task 2.10): EitnyChat's own WSL distribution, set up from a machine
  * without WSL — the elevated `windows.enable-wsl` step through the app's UAC, the restart, the import of
  * the verified rootfs, the guest prepared, the engine pulled inside it, localhost forwarding checked —
  * then a broken forwarding, and the removal of the engine and of the environment.

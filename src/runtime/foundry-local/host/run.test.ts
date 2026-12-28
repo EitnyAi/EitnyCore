@@ -332,7 +332,7 @@ describe('failureReason', () => {
     // A Core Ultra laptop with Smart App Control on: the whole CUDA bundle downloads, then Windows
     // refuses Microsoft's unsigned onnxruntime-genai-cuda.dll (ERROR_SYSTEM_INTEGRITY_POLICY_VIOLATION).
     const log = [
-      "[2026-10-15 23:33:04.732] [warning] EP: failed to load 'C:\\Users\\msi_m\\AppData\\Roaming\\Atomic Chat\\data\\foundry-local\\runtime\\ep\\cuda-ep\\bundles\\cuda-ep-win-x64-cuda-12.8.4\\bin\\onnxruntime-genai-cuda.dll' (4551)",
+      "[2026-10-15 23:33:04.732] [warning] EP: failed to load 'C:\\Users\\msi_m\\AppData\\Roaming\\EitnyChat\\data\\foundry-local\\runtime\\ep\\cuda-ep\\bundles\\cuda-ep-win-x64-cuda-12.8.4\\bin\\onnxruntime-genai-cuda.dll' (4551)",
       '[2026-10-15 23:33:04.732] [warning] Failed to download or register EP(s) [CUDAExecutionProvider]; continuing',
     ].join('\n')
     const reason = failureReason(log, 'CUDAExecutionProvider')

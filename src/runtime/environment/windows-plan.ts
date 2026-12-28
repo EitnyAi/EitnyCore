@@ -1,14 +1,14 @@
 /**
  * What a Windows machine needs before TensorRT-LLM can run on it (change `add-tensorrt-llm-windows`,
  * task 2.3; spec `wsl-runtime-environment`): the facts `probeWindowsHost` read, the guest's own facts
- * when Atomic Chat's distribution exists, and the manifest, turned into a verdict — the blockers, and
+ * when EitnyChat's distribution exists, and the manifest, turned into a verdict — the blockers, and
  * the changes a setup would make. Pure: no I/O, so every scenario is a table row.
  *
  * The order of the gates is the order a person can act on them. First what makes the provider
  * pointless to show at all (`unsupported`): a machine that is not x64, no manifest and nothing
  * imported yet, a Windows build below the manifest's minimum. Then what blocks a plan
  * (`prerequisite-blocked`): this core running elevated (its `wsl.exe` would see another user's
- * registrations, design D2), a distribution with Atomic Chat's name it never imported, the NVIDIA
+ * registrations, design D2), a distribution with EitnyChat's name it never imported, the NVIDIA
  * driver and card, virtualization off in the firmware, a WSL older than the manifest asks, our own
  * distribution registered as WSL 1, whatever the guest itself blocks on, and the disk. Everything
  * else is the plan: enable WSL (the one elevated step, which may need a restart), import the
@@ -54,9 +54,9 @@ export interface WindowsAssessmentInput {
   facts: WindowsHostFacts
   /** The manifest this probe judges by: the pinned one for an existing environment, else the latest. */
   manifest: WindowsEnvironmentManifest | null
-  /** Atomic Chat's own distribution: the recorded one, as `wsl --list` shows it. Null when not registered. */
+  /** EitnyChat's own distribution: the recorded one, as `wsl --list` shows it. Null when not registered. */
   owned: WslDistribution | null
-  /** A distribution with Atomic Chat's name exists that no record says is ours. */
+  /** A distribution with EitnyChat's name exists that no record says is ours. */
   foreign: boolean
   /** Where ours is or would be. */
   distribution: { name: string; path: string }
@@ -211,7 +211,7 @@ export function assessWindowsHost(input: WindowsAssessmentInput): WindowsAssessm
       blocker(
         'unsupported-architecture',
         architecture === 'aarch64'
-          ? 'TensorRT-LLM is not available for Windows on Arm on this version of Atomic Chat yet.'
+          ? 'TensorRT-LLM is not available for Windows on Arm on this version of EitnyChat yet.'
           : 'TensorRT-LLM on Windows needs a 64-bit PC (x64 or Arm).',
         { actual: architecture ?? 'unknown' }
       ),
@@ -244,7 +244,7 @@ export function assessWindowsHost(input: WindowsAssessmentInput): WindowsAssessm
     blockers.push(
       blocker(
         'elevated-process',
-        'Atomic Chat is running as administrator. Close it and start it normally: the WSL distribution has to belong to your own account.'
+        'EitnyChat is running as administrator. Close it and start it normally: the WSL distribution has to belong to your own account.'
       )
     )
   }
@@ -252,7 +252,7 @@ export function assessWindowsHost(input: WindowsAssessmentInput): WindowsAssessm
     blockers.push(
       blocker(
         'foreign-distribution',
-        `A WSL distribution named "${input.distribution.name}" already exists, and Atomic Chat did not create it. It will not be used or changed. Rename or remove it, then check again.`,
+        `A WSL distribution named "${input.distribution.name}" already exists, and EitnyChat did not create it. It will not be used or changed. Rename or remove it, then check again.`,
         { name: input.distribution.name }
       )
     )
@@ -266,7 +266,7 @@ export function assessWindowsHost(input: WindowsAssessmentInput): WindowsAssessm
     blockers.push(
       blocker(
         'windows-restart-pending',
-        'Windows needs a restart to finish turning on the Windows Subsystem for Linux. Restart the computer, open Atomic Chat again and check again.'
+        'Windows needs a restart to finish turning on the Windows Subsystem for Linux. Restart the computer, open EitnyChat again and check again.'
       )
     )
   }
@@ -295,7 +295,7 @@ export function assessWindowsHost(input: WindowsAssessmentInput): WindowsAssessm
     blockers.push(
       blocker(
         'wsl1-distribution',
-        `The Atomic Chat distribution "${input.owned.name}" is registered as WSL 1, which cannot run TensorRT-LLM. Atomic Chat does not convert it; remove the environment and set it up again.`,
+        `The EitnyChat distribution "${input.owned.name}" is registered as WSL 1, which cannot run TensorRT-LLM. EitnyChat does not convert it; remove the environment and set it up again.`,
         { name: input.owned.name }
       )
     )
@@ -335,14 +335,14 @@ export function assessWindowsHost(input: WindowsAssessmentInput): WindowsAssessm
   if (enableWsl && facts.virtualization !== false) {
     changes.push({
       code: 'enable-wsl',
-      text: 'Turn on the Windows Subsystem for Linux (wsl --install). Windows asks for administrator approval and a restart is needed. Windows also installs its default Ubuntu distribution, which may open its own setup window after the restart; Atomic Chat does not use it, and you can close that window.',
+      text: 'Turn on the Windows Subsystem for Linux (wsl --install). Windows asks for administrator approval and a restart is needed. Windows also installs its default Ubuntu distribution, which may open its own setup window after the restart; EitnyChat does not use it, and you can close that window.',
     })
   }
   if (importDistribution && manifest !== null) {
     const { id, version_id } = manifest.rootfs.distribution
     changes.push({
       code: 'import-distribution',
-      text: `Download ${id} ${version_id} and import it as Atomic Chat’s own WSL distribution "${input.distribution.name}" in ${input.distribution.path}. Your other distributions and your default one are not touched.`,
+      text: `Download ${id} ${version_id} and import it as EitnyChat’s own WSL distribution "${input.distribution.name}" in ${input.distribution.path}. Your other distributions and your default one are not touched.`,
       params: { name: input.distribution.name, path: input.distribution.path, rootfs: manifest.rootfs.url },
     })
   }

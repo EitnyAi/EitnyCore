@@ -250,9 +250,9 @@ describe('reapTunnelOrphan', () => {
   )
 })
 
-// Atomic Chat 2.0.40's `journal.rs` (tag `v2.0.40`) wrote `<data>/remote-access-tunnel.json` as serde's
+// EitnyChat 2.0.40's `journal.rs` (tag `v2.0.40`) wrote `<data>/remote-access-tunnel.json` as serde's
 // compact `{pid, started_at_secs}`; startup reaps it with the same checks as the core's own journal.
-describe('reapTunnelOrphan on the journal of Atomic Chat 2.0.40', () => {
+describe('reapTunnelOrphan on the journal of EitnyChat 2.0.40', () => {
   const legacy = '{"pid":4242,"started_at_secs":1000}'
   const tunnel = {
     alive: () => true,

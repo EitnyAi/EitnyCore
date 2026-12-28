@@ -23,13 +23,13 @@ const CONFIG = '.codex/config.toml'
 
 /** The contract's golden example: model, endpoint and key `sk-x`. */
 const GOLDEN =
-  '# Managed by Atomic Chat: `codex --profile atomic-chat` runs Codex on your local models.\n' +
-  '# Atomic Chat rewrites this file when Codex is connected again and deletes it on disconnect.\n' +
+  '# Managed by EitnyChat: `codex --profile atomic-chat` runs Codex on your local models.\n' +
+  '# EitnyChat rewrites this file when Codex is connected again and deletes it on disconnect.\n' +
   'model = "AtomicChat/Qwen3.5-9B-GGUF"\n' +
   'model_provider = "atomic-chat"\n' +
   '\n' +
   '[model_providers.atomic-chat]\n' +
-  'name = "Atomic Chat"\n' +
+  'name = "EitnyChat"\n' +
   'base_url = "http://127.0.0.1:1337/v1"\n' +
   'env_key = "ATOMIC_CHAT_API_KEY"\n'
 const GOLDEN_KEYLESS = GOLDEN.replace('env_key = "ATOMIC_CHAT_API_KEY"\n', '')
@@ -37,7 +37,7 @@ const GOLDEN_KEYLESS = GOLDEN.replace('env_key = "ATOMIC_CHAT_API_KEY"\n', '')
 const LEGACY_V2 =
   `${BEGIN}\nmodel = "AtomicChat/Qwen3.5-9B-GGUF"\nmodel_provider = "atomic"\n${END}\n\n` +
   'model = "gpt-5.5"\n' +
-  `${BEGIN}\n[model_providers.atomic]\nname = "Atomic Chat"\nbase_url = "http://127.0.0.1:1337/v1"\n${END}\n`
+  `${BEGIN}\n[model_providers.atomic]\nname = "EitnyChat"\nbase_url = "http://127.0.0.1:1337/v1"\n${END}\n`
 
 let home: AgentHome
 /** A second throwaway directory, standing in for a dotfile manager's repository. */
@@ -121,7 +121,7 @@ describe('configureCodex', () => {
     const path = join(home.path, '.codex', 'atomic-chat.config.toml')
     await expect(configureCodex(agentInput(home.fs))).rejects.toMatchObject({
       code: 'IO_ERROR',
-      message: `${path} already exists and was not written by Atomic Chat. Rename or remove it, then connect Codex again.`,
+      message: `${path} already exists and was not written by EitnyChat. Rename or remove it, then connect Codex again.`,
     })
     expect(await home.tree()).toEqual({ [PROFILE]: 'model = "theirs"\n' })
   })
@@ -144,7 +144,7 @@ describe('configureCodex', () => {
     await linkProfileTo('mine.toml')
     await dotfiles?.seed('mine.toml', 'model = "theirs"\n')
     await expect(configureCodex(agentInput(home.fs))).rejects.toMatchObject({
-      message: expect.stringContaining('was not written by Atomic Chat') as unknown as string,
+      message: expect.stringContaining('was not written by EitnyChat') as unknown as string,
     })
     expect(await dotfiles?.tree()).toEqual({ 'mine.toml': 'model = "theirs"\n' })
   })
@@ -222,7 +222,7 @@ describe('configureCodex', () => {
     await home.seed(CONFIG, tampered)
     await expect(configureCodex(agentInput(home.fs))).rejects.toMatchObject({
       code: 'IO_ERROR',
-      message: expect.stringContaining('has settings Atomic Chat never writes') as unknown as string,
+      message: expect.stringContaining('has settings EitnyChat never writes') as unknown as string,
     })
     expect(await home.tree()).toEqual({ [CONFIG]: tampered })
   })
@@ -233,7 +233,7 @@ describe('configureCodex', () => {
     const input = { ...agentInput(home.fs), spawn: answering('codex-cli 0.133.0\n') }
     await expect(configureCodex(input)).rejects.toMatchObject({
       code: 'IO_ERROR',
-      message: 'Codex CLI 0.133.0 is too old for Atomic Chat. Update it to 0.134 or newer and connect again.',
+      message: 'Codex CLI 0.133.0 is too old for EitnyChat. Update it to 0.134 or newer and connect again.',
     })
     expect(await home.tree()).toEqual({ [CONFIG]: LEGACY_V2 })
   })

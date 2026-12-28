@@ -2944,7 +2944,7 @@ it('retains an unresolved Strata GPU and build across core restart', async () =>
   expect((await runtime.unload('previous-model')).success).toBe(false)
 })
 
-it('exposes Atomic Engine build, compatible shared model and capability routes through the core', async () => {
+it('exposes Eitny Engine build, compatible shared model and capability routes through the core', async () => {
   const core = await createCore({
     platform: 'darwin',
     hardware: {

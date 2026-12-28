@@ -91,8 +91,8 @@ describe('configuring dsh', () => {
     await home.seed('.dsh/.env', 'OTHER=1\n')
     await configureDsh(agentInput(home.fs))
     expect(await home.read('.dsh/.env')).toBe(
-      'OTHER=1\n\n# >>> Atomic Chat (managed) >>>\nATOMIC_API_KEY=sk-atomic-fixture-key\n' +
-        '# <<< Atomic Chat (managed) <<<\n'
+      'OTHER=1\n\n# >>> EitnyChat (managed) >>>\nATOMIC_API_KEY=sk-atomic-fixture-key\n' +
+        '# <<< EitnyChat (managed) <<<\n'
     )
     // Keyless: our block goes, the user's line stays.
     await configureDsh(agentInput(home.fs, { apiKey: '' }))
@@ -115,7 +115,7 @@ const TEMPLATE =
   '[]\n'
 const ROUTE_ROW =
   "- id: llm-pi-ai\n  name: '@deepseek-ai/dsh-llm-pi-ai'\n  config:\n    providers:\n      atomic:\n" +
-  '        displayName: Atomic Chat\n        api: openai-completions\n        baseURL: http://127.0.0.1:1337/v1\n' +
+  '        displayName: EitnyChat\n        api: openai-completions\n        baseURL: http://127.0.0.1:1337/v1\n' +
   '        apiKeyEnv: ATOMIC_API_KEY\n        models:\n        - id: AtomicChat/Qwen3.5-9B-GGUF\n' +
   '          contextWindow: 32768\n          maxTokens: 8192\n'
 const DEFAULT_ROW =

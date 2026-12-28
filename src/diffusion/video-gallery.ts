@@ -303,7 +303,7 @@ export class VideoGallery {
       else flags.delete(id)
       await writeFlags(dir, flags)
       const item = await itemFromPath(dir, id, path, flags)
-      if (!item) throw diffusionError('JOB_NOT_FOUND', 'That video is not an Atomic Chat gallery video.')
+      if (!item) throw diffusionError('JOB_NOT_FOUND', 'That video is not an EitnyChat gallery video.')
       return item
     })
   }

@@ -36,7 +36,7 @@ export interface ManagedModelScanResult {
 export class ManagedModelRegistry {
   /**
    * The models root, or how to learn it at each scan (change `add-tensorrt-llm-windows`, task 2.8): on
-   * Windows it is a folder in Atomic Chat's WSL distribution, known only once that exists — `null`
+   * Windows it is a folder in EitnyChat's WSL distribution, known only once that exists — `null`
    * until then, which lists nothing.
    */
   constructor(private readonly modelsDir: string | (() => Promise<string | null>)) {}

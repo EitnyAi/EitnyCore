@@ -485,7 +485,7 @@ export class Gallery {
       else flags.delete(id)
       await writeFlags(dir, flags)
       const item = await itemFromPath(dir, id, path, flags, this.isBlank)
-      if (!item) throw diffusionError('JOB_NOT_FOUND', 'That image is not an Atomic Chat gallery image.')
+      if (!item) throw diffusionError('JOB_NOT_FOUND', 'That image is not an EitnyChat gallery image.')
       return item
     })
   }

@@ -35,7 +35,7 @@ export interface WireManagedContainersOptions {
   /** Past this, reconcile starts no further record. Default `RECONCILE_BUDGET_MS`. */
   reconcileBudgetMs?: number
   /**
-   * Windows (change `add-tensorrt-llm-windows`): Atomic Chat's WSL distribution, or null before it is
+   * Windows (change `add-tensorrt-llm-windows`): EitnyChat's WSL distribution, or null before it is
    * imported. Docker runs there, as the guest's root through `wsl.exe` (`guestDockerExec`).
    */
   guest?: () => Promise<WslDistributionTransport | null>
@@ -66,7 +66,7 @@ export interface ManagedContainers {
 }
 
 /**
- * `null` off Linux and Windows, when no docker CLI is installed, or on Windows before Atomic Chat's
+ * `null` off Linux and Windows, when no docker CLI is installed, or on Windows before EitnyChat's
  * WSL distribution exists: there is nothing to run a container with.
  */
 export async function wireManagedContainers(

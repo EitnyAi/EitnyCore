@@ -310,9 +310,9 @@ export async function refreshTokens(
 
 /** The page the browser is left on. Static: nothing from the request is reflected into it. */
 const CALLBACK_PAGE =
-  '<!doctype html><html><head><meta charset="utf-8"><title>Atomic Chat</title></head>' +
+  '<!doctype html><html><head><meta charset="utf-8"><title>EitnyChat</title></head>' +
   '<body style="font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0">' +
-  '<p>You can close this tab and return to Atomic Chat.</p></body></html>'
+  '<p>You can close this tab and return to EitnyChat.</p></body></html>'
 
 export interface CallbackListener {
   /** Resolves with the authorization code, or rejects with why the sign-in did not complete. */

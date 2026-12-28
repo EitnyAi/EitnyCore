@@ -99,7 +99,7 @@ export async function launchCommand(argv: string[], io: CliIo, deps: LaunchDeps 
   const detection = detections.get(agent.id) as AgentDetection
   if (!detection.installed) {
     io.stderr(`Error: ${agent.name} is not installed.\n\n`)
-    io.stderr('  Install it first — the Atomic Chat desktop app can do this\n')
+    io.stderr('  Install it first — the EitnyChat desktop app can do this\n')
     io.stderr('  for you from the Launch page, or see:\n\n')
     io.stderr(`    ${agent.docsUrl}\n`)
     return 1
@@ -329,7 +329,7 @@ async function pickAgent(io: CliIo, detect: typeof detectAgents): Promise<Agent 
     throw new AtomicCoreError(
       'MODEL_NOT_FOUND',
       'No supported coding agent is installed.',
-      'install one from the Launch page in Atomic Chat, or run `launch --list`'
+      'install one from the Launch page in EitnyChat, or run `launch --list`'
     )
   }
   const index = await io.select(
@@ -345,7 +345,7 @@ async function pickModel(layout: ReturnType<typeof layoutFor>, io: CliIo): Promi
     throw new AtomicCoreError(
       'MODEL_NOT_FOUND',
       'No chat models are installed.',
-      'download one in Atomic Chat, or pass --model'
+      'download one in EitnyChat, or pass --model'
     )
   }
   if (models.length === 1) return (models[0] as { id: string }).id

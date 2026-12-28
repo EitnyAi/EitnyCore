@@ -1233,7 +1233,7 @@ export async function createAtomicCore(
     })
 
     // Every engine of the managed engine registry, wired the same way (change `add-vllm-runtime`,
-    // design D3): offered on Linux and on Windows with Atomic Chat's WSL distribution, absent elsewhere.
+    // design D3): offered on Linux and on Windows with EitnyChat's WSL distribution, absent elsewhere.
     // `engine_id` is the provider id, so each runtime registers under its own engine id.
     const managedRuntimes = new Map<string, ManagedTextRuntime>()
     const releaseElsewhere = managedModelExclusivity(() => managedRuntimes, facade)
@@ -1560,7 +1560,7 @@ export async function createAtomicCore(
               if (!m)
                 throw new AtomicCoreError(
                   'MODEL_INCOMPATIBLE',
-                  'No compatible Atomic Engine model is installed.'
+                  'No compatible Eitny Engine model is installed.'
                 )
               return {
                 modelId,
@@ -1876,7 +1876,7 @@ export async function createAtomicCore(
     )
     // A tunnel is worse to orphan than a backend: it keeps a public URL pointed at a local port.
     await reapTunnelOrphan(layout.core.remoteAccessTunnel, { log: warn })
-    // Atomic Chat 2.0.40 journalled its tunnel at the data root and reaped it at its own startup; the
+    // EitnyChat 2.0.40 journalled its tunnel at the data root and reaped it at its own startup; the
     // app that replaced it does not. Same checks, and the file is consumed. Only the app owner's folder
     // can hold it: a CLI owner refuses the app's folder, and one app instance runs at a time.
     await reapTunnelOrphan(layout.legacyRemoteAccessTunnel, { log: warn })

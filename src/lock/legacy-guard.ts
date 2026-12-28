@@ -120,7 +120,7 @@ export async function assertNotLoadedByLegacy(
   if (!session) return
   throw new AtomicCoreError(
     'CORE_ALREADY_RUNNING',
-    `The Atomic Chat app already has "${modelId}" loaded.`,
+    `The EitnyChat app already has "${modelId}" loaded.`,
     `unload it in the app, or use it at http://127.0.0.1:${session.port} (app pid ${(state as LegacyRuntimeState).pid})`
   )
 }

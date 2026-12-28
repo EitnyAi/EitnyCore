@@ -1,4 +1,4 @@
-# Run DeepSeek V4.1 Flash 1214 with Atomic Engine
+# Run DeepSeek V4.1 Flash 1214 with Eitny Engine
 
 Use an x86-64 Linux or Windows host with an NVIDIA driver compatible with the
 CUDA 13 archive. The archive must include both workers. Use a fresh data folder,
@@ -108,7 +108,7 @@ token counts and DSpark acceptance. Disk cache state can change across launches.
 
 ## Maya tuning
 
-Set these options on `serve`, in the Atomic Engine provider settings, or in load
+Set these options on `serve`, in the Eitny Engine provider settings, or in load
 overrides. Use underscores for setting keys, for example `ssd_cache` for
 `--ssd-cache`. Values are strings. Numeric load overrides also work. Clear a
 saved field with an empty string. Unload the session before changing options.

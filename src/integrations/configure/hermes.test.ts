@@ -145,7 +145,7 @@ describe('the line-level YAML edits', () => {
   })
 })
 
-describe('pointing the model section at Atomic Chat', () => {
+describe('pointing the model section at EitnyChat', () => {
   const ours = { default: MODEL, provider: 'custom', base_url: URL }
 
   it('patches the upstream example in place, comments and all', () => {

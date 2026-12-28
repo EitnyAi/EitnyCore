@@ -105,7 +105,7 @@ describe.skipIf(!existsSync(BIN) || process.platform === 'win32')('the videos fa
       error: {
         type: 'server_error',
         code: 'model_not_loaded',
-        message: 'No video model loaded. Load a video model in Atomic Chat first.',
+        message: 'No video model loaded. Load a video model in EitnyChat first.',
       },
     })
     const broken = await create(port, '{"prompt": ')

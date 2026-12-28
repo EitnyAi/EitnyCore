@@ -10,6 +10,6 @@ import { legacyEnvAgentWriter } from './legacy-env-block.js'
 import type { ConfigureWriter } from './registry.js'
 import { registerWriter } from './registry.js'
 
-export const configurePoolside: ConfigureWriter = legacyEnvAgentWriter('# Atomic Chat - Poolside Config')
+export const configurePoolside: ConfigureWriter = legacyEnvAgentWriter('# EitnyChat - Poolside Config')
 
 registerWriter('poolside', configurePoolside)

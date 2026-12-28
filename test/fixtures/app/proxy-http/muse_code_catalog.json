@@ -17,7 +17,7 @@
                     "input": "0",
                     "output": "0"
                   },
-                  "description": "cloud-model via Atomic Chat",
+                  "description": "cloud-model via EitnyChat",
                   "family": "remote",
                   "is_hidden": false,
                   "limit": {
@@ -60,7 +60,7 @@
                     "input": "0",
                     "output": "0"
                   },
-                  "description": "embed-model via Atomic Chat",
+                  "description": "embed-model via EitnyChat",
                   "family": "llama.cpp-upstream",
                   "is_hidden": false,
                   "limit": {
@@ -103,7 +103,7 @@
                     "input": "0",
                     "output": "0"
                   },
-                  "description": "local.model-7b via Atomic Chat",
+                  "description": "local.model-7b via EitnyChat",
                   "family": "llama.cpp-upstream",
                   "is_hidden": false,
                   "limit": {

@@ -2,7 +2,7 @@
  * Context-window contracts shared with the app: the window a model gets by default on this device,
  * what a chat request measures against the window its session serves, and history compaction —
  * summarizing the oldest turns of a chat that no longer fits, so it goes on without reloading the
- * model. Browser-safe: the app imports these from `@atomic-chat/core/contracts`.
+ * model. Browser-safe: the app imports these from `@eitnyai/core/contracts`.
  *
  * One rule for every engine: a session that can be reloaded at a larger window (`reload`) and is
  * below its device maximum grows once, straight to that maximum; every other overflow is compacted.

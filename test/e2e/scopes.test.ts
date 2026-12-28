@@ -84,7 +84,7 @@ describe.skipIf(!existsSync(APP_BIN) || !existsSync(BIN))('separate app and CLI 
       env: { ...process.env, ATOMIC_CORE_DATA_FOLDER: appDir },
     })
     expect(result.status).toBe(1)
-    expect(result.stderr).toContain('cannot use the Atomic Chat application data folder')
+    expect(result.stderr).toContain('cannot use the EitnyChat application data folder')
   })
 
   it('replaces an idle outdated CLI daemon but refuses to interrupt a registered client', async () => {

@@ -14,7 +14,7 @@
  *
  * Order: version gate, repair, profile. Below 0.134 `--profile` meant the old `[profiles.x]` tables,
  * so an old Codex is refused before anything is touched; a version that cannot be read is let through.
- * The profile is rewritten only while its first line says Atomic Chat wrote it: a file of the same
+ * The profile is rewritten only while its first line says EitnyChat wrote it: a file of the same
  * name that someone else made is refused, never replaced. A profile that is a symbolic link is
  * written through, so the link survives; one that points at nothing is refused rather than replaced.
  * The bytes are a contract with the desktop writer (ADR 2026-10-27-codex-runs-on-a-profile-of-its-own),
@@ -33,7 +33,7 @@ import { registerWriter } from './registry.js'
 /** The profile name `--profile` takes, and the stem of its file. */
 export const CODEX_PROFILE = 'atomic-chat'
 /** A profile file is ours iff it starts with this. */
-export const CODEX_PROFILE_OWNER_PREFIX = '# Managed by Atomic Chat'
+export const CODEX_PROFILE_OWNER_PREFIX = '# Managed by EitnyChat'
 /**
  * The first release where `--profile <name>` reads `<name>.config.toml`; 0.131–0.133 called that
  * `--profile-v2` and meant the old `[profiles.x]` tables by `--profile`.
@@ -75,13 +75,13 @@ export function renderCodexProfile(
       : ''
   return (
     `${CODEX_PROFILE_OWNER_PREFIX}: \`codex --profile ${CODEX_PROFILE}\` runs Codex on your local models.\n` +
-    '# Atomic Chat rewrites this file when Codex is connected again and deletes it on disconnect.\n' +
+    '# EitnyChat rewrites this file when Codex is connected again and deletes it on disconnect.\n' +
     `model = "${tomlBasicStringEscape(model)}"\n` +
     `model_provider = "${CODEX_PROFILE}"\n` +
     window +
     '\n' +
     `[model_providers.${CODEX_PROFILE}]\n` +
-    'name = "Atomic Chat"\n' +
+    'name = "EitnyChat"\n' +
     `base_url = "${tomlBasicStringEscape(apiUrl)}"\n` +
     (apiKey === '' ? '' : 'env_key = "ATOMIC_CHAT_API_KEY"\n')
   )
@@ -101,7 +101,7 @@ export function isCodexTooOld([major, minor, patch]: CodexVersion): boolean {
 }
 
 /**
- * Write the profile, refusing to replace a file of that name Atomic Chat did not write. Returns its
+ * Write the profile, refusing to replace a file of that name EitnyChat did not write. Returns its
  * path. A profile that cannot be read is an error, never "absent"; a symbolic link is written through.
  */
 export async function writeCodexProfile(
@@ -137,7 +137,7 @@ export async function writeCodexProfile(
   if (existing !== undefined && !existing.startsWith(CODEX_PROFILE_OWNER_PREFIX)) {
     throw new AtomicCoreError(
       'IO_ERROR',
-      `${path} already exists and was not written by Atomic Chat. Rename or remove it, then connect Codex again.`
+      `${path} already exists and was not written by EitnyChat. Rename or remove it, then connect Codex again.`
     )
   }
   await fs.write(target, contents)
@@ -169,7 +169,7 @@ export async function configureCodex(input: ConfigureInput): Promise<void> {
   if (version && isCodexTooOld(version)) {
     throw new AtomicCoreError(
       'IO_ERROR',
-      `Codex CLI ${version.join('.')} is too old for Atomic Chat. Update it to 0.134 or newer and connect again.`
+      `Codex CLI ${version.join('.')} is too old for EitnyChat. Update it to 0.134 or newer and connect again.`
     )
   }
 

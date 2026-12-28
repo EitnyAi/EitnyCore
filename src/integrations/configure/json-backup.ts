@@ -6,7 +6,7 @@
  * Twin of `src-tauri/src/core/system/claude_config.rs` in the app: same sidecar name, same format,
  * same rules. Connect records, in `<config file>.atomic-chat-backup.json`, what every key it sets
  * held before; a reconnect first undoes the previous Connect in memory, so the sidecar keeps
- * describing the user's own values, never an earlier Atomic Chat write. A value the user changed
+ * describing the user's own values, never an earlier EitnyChat write. A value the user changed
  * after Connect is theirs and is not restored. Settings an earlier release wrote without a sidecar
  * are recognised by pointing at this server and taken out rather than recorded as the user's.
  *
@@ -22,7 +22,7 @@ import { asJsonArray, asJsonObject } from './json-tree.js'
 import type { JsonObject } from './json-tree.js'
 
 export const BACKUP_SUFFIX = '.atomic-chat-backup.json'
-const BACKUP_ABOUT = 'Atomic Chat keeps the values it replaced here and puts them back when you disconnect.'
+const BACKUP_ABOUT = 'EitnyChat keeps the values it replaced here and puts them back when you disconnect.'
 
 export type PathSegment = string | { id: string }
 export type JsonPath = PathSegment[]

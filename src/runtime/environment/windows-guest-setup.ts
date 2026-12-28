@@ -1,12 +1,12 @@
 /**
- * Making Atomic Chat's own WSL distribution (change `add-tensorrt-llm-windows`, task 2.5, design D9):
+ * Making EitnyChat's own WSL distribution (change `add-tensorrt-llm-windows`, task 2.5, design D9):
  * importing the verified rootfs as the user who runs the app, leaving their default distribution as it
  * was, and preparing the guest — a non-root default user (uid 1000), `/etc/wsl.conf` with systemd and
  * without the Windows `PATH`, and the ownership marker — then restarting it so systemd is PID 1.
  *
  * Everything runs through the WSL transport, never elevated (design D2), and never touches another
  * distribution: `--import` and `--set-default` name only what the caller passes, and every command in a
- * guest names Atomic Chat's own. Each step checks before it acts, so a setup interrupted half-way
+ * guest names EitnyChat's own. Each step checks before it acts, so a setup interrupted half-way
  * resumes by running the same steps again.
  */
 
@@ -19,7 +19,7 @@ import { parseWslDistributions } from './windows-probe.js'
 export const GUEST_USER_UID = 1000
 /** Its name when the rootfs has no uid 1000 yet. */
 export const GUEST_USER_NAME = 'atomic'
-/** Where the import records that this distribution is Atomic Chat's. */
+/** Where the import records that this distribution is EitnyChat's. */
 export const GUEST_OWNER_MARKER = '/etc/atomic-chat/owner'
 
 const IMPORT_TIMEOUT_MS = 30 * 60_000
@@ -67,7 +67,7 @@ export async function importDistribution(
     )
     if (installed.code !== 0) {
       throw failed(
-        `WSL could not import the Atomic Chat distribution "${target.name}".`,
+        `WSL could not import the EitnyChat distribution "${target.name}".`,
         `wsl --import: ${said(imported)}\nwsl --install --from-file: ${said(installed)}`
       )
     }
@@ -96,7 +96,7 @@ export async function restoreDefaultDistribution(
   }
 }
 
-/** `/etc/wsl.conf` as Atomic Chat's guest needs it. */
+/** `/etc/wsl.conf` as EitnyChat's guest needs it. */
 export function guestWslConf(user: string): string {
   return [
     '[boot]',
@@ -136,8 +136,7 @@ export async function setupGuest(
     })
   const must = async (argv: string[], what: string, input?: string) => {
     const output = await run(argv, input)
-    if (output.code !== 0)
-      throw failed(`Preparing the Atomic Chat distribution failed: ${what}.`, said(output))
+    if (output.code !== 0) throw failed(`Preparing the EitnyChat distribution failed: ${what}.`, said(output))
     return output
   }
   const readGuestFile = async (path: string): Promise<string | null> => {
@@ -178,7 +177,7 @@ export async function setupGuest(
   if (owner !== null && owner.trim() !== marker) {
     throw new AtomicCoreError(
       'MANAGED_PREREQUISITE_BLOCKED',
-      `The WSL distribution "${transport.name}" carries another installation's marker; Atomic Chat will not use it.`,
+      `The WSL distribution "${transport.name}" carries another installation's marker; EitnyChat will not use it.`,
       'foreign-distribution'
     )
   }

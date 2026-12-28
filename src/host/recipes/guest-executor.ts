@@ -1,5 +1,5 @@
 /**
- * The Linux install recipe, run inside Atomic Chat's own WSL distribution (change
+ * The Linux install recipe, run inside EitnyChat's own WSL distribution (change
  * `add-tensorrt-llm-windows`, task 2.5; design D1, D3): the very executor the Linux host step runs
  * (`executeHostStep`) — the same refusals, digests, pinned keys, idempotent steps and result — with its
  * I/O pointed at the guest through the WSL transport instead of at this machine. Every command runs as

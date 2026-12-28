@@ -8,13 +8,13 @@ const PROVIDERS = '.copilot/providers.json'
 const URL = 'http://127.0.0.1:1337/v1'
 const MODEL = 'AtomicChat/Qwen3.5-9B-GGUF'
 const LEGACY_BLOCK =
-  '# Atomic Chat - Copilot CLI Config\n' +
+  '# EitnyChat - Copilot CLI Config\n' +
   "export COPILOT_PROVIDER_BASE_URL='http://127.0.0.1:1337/v1'\n" +
   "export COPILOT_PROVIDER_TYPE='openai'\n" +
   "export COPILOT_MODEL='m'\n" +
   "export COPILOT_OFFLINE='true'\n" +
   '\n' +
-  '# Atomic Chat - Copilot CLI Config\n'
+  '# EitnyChat - Copilot CLI Config\n'
 
 let home: AgentHome
 afterEach(async () => {
@@ -118,7 +118,7 @@ describe('the legacy block', () => {
       stripLegacyCopilotBlock(LEGACY_BLOCK.replace("export COPILOT_MODEL='m'", 'alias c=copilot'))
     ).toBeUndefined()
     expect(
-      stripLegacyCopilotBlock("# Atomic Chat - Copilot CLI Config\nexport COPILOT_MODEL='m'\n")
+      stripLegacyCopilotBlock("# EitnyChat - Copilot CLI Config\nexport COPILOT_MODEL='m'\n")
     ).toBeUndefined()
     expect(stripLegacyCopilotBlock(LEGACY_BLOCK.replace(/\n/g, '\r\n'))).toBe('')
   })

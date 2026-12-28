@@ -121,7 +121,14 @@ describe('createCoreReporter', () => {
 
 describe('takeFirstRunNotice', () => {
   const notice = (over: Partial<Parameters<typeof takeFirstRunNotice>[0]> = {}) =>
-    takeFirstRunNotice({ telemetryFile, env: {}, version: '0.3.0', testRun: false, baked: {}, ...over })
+    takeFirstRunNotice({
+      telemetryFile,
+      env: {},
+      version: '0.3.0',
+      testRun: false,
+      baked: { dsn: 'https://key@o1.ingest.us.sentry.io/42' },
+      ...over,
+    })
 
   it('is shown once per data folder, when reports go out only by default', async () => {
     expect(await notice()).toBe(true)
@@ -131,8 +138,9 @@ describe('takeFirstRunNotice', () => {
 
   it('is not shown when someone already decided, or nothing would be sent', async () => {
     expect(await notice({ env: { DO_NOT_TRACK: '1' } })).toBe(false)
-    expect(await notice({ testRun: true })).toBe(false)
-    expect(await notice({ testRun: undefined })).toBe(false)
+    expect(await notice({ testRun: true, baked: {} })).toBe(false)
+    // Under vitest a build with no DSN of its own has nowhere to report to.
+    expect(await notice({ testRun: undefined, baked: {} })).toBe(false)
     await writeTelemetryFile(telemetryFile, { enabled: true })
     expect(await notice()).toBe(false)
   })

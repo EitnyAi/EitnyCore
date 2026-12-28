@@ -24,7 +24,7 @@ import { asJsonArray, asJsonObject } from './json-tree.js'
 import type { ConfigureWriter } from './registry.js'
 import { registerWriter } from './registry.js'
 
-const DISPLAY_NAME = 'Atomic Chat'
+const DISPLAY_NAME = 'EitnyChat'
 /** `custom:` + the display name with whitespace runs turned into dashes. */
 const SELECTOR_PREFIX = 'custom:Atomic-Chat-'
 const SETTINGS_PATH = '.factory/settings.json'

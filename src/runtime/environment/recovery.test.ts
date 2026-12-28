@@ -135,7 +135,7 @@ describe('adopting only what can be proved (OP05)', () => {
     const before = record(importing(), ['wsl:ours'])
     const outcome = await recoverOperation(
       before,
-      deps(inventory({ kind: 'foreign', detail: 'wsl distribution "Ubuntu" was not created by Atomic Chat' }))
+      deps(inventory({ kind: 'foreign', detail: 'wsl distribution "Ubuntu" was not created by EitnyChat' }))
     )
     expect(outcome.kind).toBe('blocked')
     if (outcome.kind !== 'blocked') return

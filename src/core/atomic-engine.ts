@@ -207,7 +207,7 @@ export function wireAtomicEngine(o: Options) {
   }
   async function check(raw: unknown) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw))
-      throw new AtomicCoreError('INVALID_ARGUMENT', 'Expected an Atomic Engine model check.')
+      throw new AtomicCoreError('INVALID_ARGUMENT', 'Expected an Eitny Engine model check.')
     const { model_id: id } = raw as { model_id?: unknown }
     if (id !== undefined && typeof id !== 'string')
       throw new AtomicCoreError('INVALID_ARGUMENT', 'Invalid model ID.')
@@ -247,10 +247,10 @@ export function wireAtomicEngine(o: Options) {
       if (!build || !v)
         throw new AtomicCoreError(
           'BINARY_NOT_FOUND',
-          'Install a compatible Atomic Engine release before loading the model.'
+          'Install a compatible Eitny Engine release before loading the model.'
         )
       const device = atomicDevice(v, await o.facts())
-      if (!device) return incompatible('The installed Atomic Engine build does not support this device.')
+      if (!device) return incompatible('The installed Eitny Engine build does not support this device.')
       const settings = { ...o.settings(), ...opts.overrides }
       for (const key of ['dspark', 'vision'])
         if (settings[key] !== undefined && typeof settings[key] !== 'boolean')
@@ -261,7 +261,7 @@ export function wireAtomicEngine(o: Options) {
       const entry = await registry.get(modelId)
       const model = await describe(v, entry, device, settings.mtp !== false, signal)
       signal.throwIfAborted()
-      if (!model) return incompatible('The GGUF files do not match a supported Atomic Engine quantization.')
+      if (!model) return incompatible('The GGUF files do not match a supported Eitny Engine quantization.')
       const nano = model.runtime === 'nemochonk'
       const configured = Number(settings.context_length ?? 0)
       // Legacy Nano builds accept only exact windows up to 32K.
@@ -277,7 +277,7 @@ export function wireAtomicEngine(o: Options) {
         timeout < 1 ||
         timeout > 86400
       )
-        throw new AtomicCoreError('INVALID_ARGUMENT', 'Invalid Atomic Engine context or timeout.')
+        throw new AtomicCoreError('INVALID_ARGUMENT', 'Invalid Eitny Engine context or timeout.')
       if (opts.overrides?.mtp === true && !model.capabilities.mtp)
         return incompatible('This quantization does not support MTP on the selected build.')
       if (settings.dspark === true && !model.inputs?.dspark)

@@ -1,11 +1,11 @@
 {
-  "name": "@atomic-chat/core",
+  "name": "@eitnyai/core",
   "version": "0.26.9",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AtomicBot-ai/atomic-chat-core.git"
+    "url": "git+https://github.com/EitnyAi/EitnyCore.git"
   },
-  "description": "Inference core of Atomic Chat: local llama.cpp/MLX/Foundation Models runtime, cloud providers, model router and the OpenAI-compatible server on :1337.",
+  "description": "Inference core of EitnyChat: local llama.cpp/MLX/Foundation Models runtime, cloud providers, model router and the OpenAI-compatible server on :1337.",
   "license": "MIT",
   "type": "module",
   "engines": {

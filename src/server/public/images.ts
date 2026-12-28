@@ -27,7 +27,7 @@ import { readBody } from './wire.js'
 
 /** The facade's own ceiling; the runner's six-hour ceiling is for the Images page, which shows progress. */
 export const IMAGES_TIMEOUT_MS = 30 * 60 * 1000
-export const NO_MODEL_MESSAGE = 'No image model loaded. Load an image model in Atomic Chat first.'
+export const NO_MODEL_MESSAGE = 'No image model loaded. Load an image model in EitnyChat first.'
 export const IMAGES_BACKEND_LABEL = 'atomic-diffusion'
 /** The trace's backend for a provider's model. */
 export const REMOTE_MEDIA_BACKEND_LABEL = 'remote-media'

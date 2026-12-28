@@ -10,6 +10,6 @@ import { legacyEnvAgentWriter } from './legacy-env-block.js'
 import type { ConfigureWriter } from './registry.js'
 import { registerWriter } from './registry.js'
 
-export const configureMuse: ConfigureWriter = legacyEnvAgentWriter('# Atomic Chat - Muse Code Config')
+export const configureMuse: ConfigureWriter = legacyEnvAgentWriter('# EitnyChat - Muse Code Config')
 
 registerWriter('muse', configureMuse)

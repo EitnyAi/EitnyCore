@@ -32,7 +32,7 @@ describe('the guest’s files from Windows', () => {
     ['\\\\wsl.localhost\\AtomicChat\\var\\..\\..\\etc'],
     ['\\\\wsl.localhost\\AtomicChatX\\var'],
   ])('refuses %s: not inside our distribution', (path) => {
-    expect(() => guestPathFor('AtomicChat', path)).toThrow(/not inside the Atomic Chat distribution/)
+    expect(() => guestPathFor('AtomicChat', path)).toThrow(/not inside the EitnyChat distribution/)
   })
 
   it('keeps one scope’s files under its own key', () => {
@@ -41,7 +41,7 @@ describe('the guest’s files from Windows', () => {
   })
 
   it('moves heartbeats, caches and the watchdog into the guest, and keeps the journal and docker config on Windows', () => {
-    const windows = dataLayout('C:\\Users\\ada\\AppData\\Roaming\\Atomic Chat\\data').managed
+    const windows = dataLayout('C:\\Users\\ada\\AppData\\Roaming\\EitnyChat\\data').managed
     const paths = guestScopePaths(windows, 'AtomicChat', 'k1')
     const root = '\\\\wsl.localhost\\AtomicChat\\var\\lib\\atomic-chat\\scopes\\k1'
     expect(paths.heartbeatDir('g1').startsWith(`${root}\\heartbeats\\`)).toBe(true)

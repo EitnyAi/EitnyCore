@@ -2,7 +2,7 @@
  * Composition of the managed providers for `create.ts` (change `add-vllm-runtime`, design D3; before
  * it, the `tensorrt-llm` provider of change `add-tensorrt-llm-linux`, task 2.14): every engine of the
  * managed engine registry is wired by `wireManagedEngine` from its `ManagedEngineSpec`, the same way —
- * offered on Linux and on Windows with Atomic Chat's WSL distribution, on the managed-text lifecycle
+ * offered on Linux and on Windows with EitnyChat's WSL distribution, on the managed-text lifecycle
  * built over the core's one Docker executor and journal (the startup handle the managed environment
  * wires, reconciles and hands its setup and removal too, never a second pair), the desktop or WSL
  * deployment, this scope's managed paths, `selinuxDataRoot = <data>`, and the public server's live
@@ -130,7 +130,7 @@ export function managedExternalRoutePolicy(provider: string): SessionRoutePolicy
 }
 
 /**
- * What the Windows wiring of a managed engine reaches Atomic Chat's WSL distribution through (change
+ * What the Windows wiring of a managed engine reaches EitnyChat's WSL distribution through (change
  * `add-tensorrt-llm-windows`, task 2.8), built by the managed environment on Windows: the environment
  * record (which distribution, if any yet), the WSL transport, the one keeper per distribution, this
  * scope's `scope_key`, and the Windows machine (its `.wslconfig`, its volumes).
@@ -274,7 +274,7 @@ async function windowsGuest(
 const notImported = (label = 'TensorRT-LLM'): AtomicCoreError =>
   new AtomicCoreError(
     'MANAGED_ADAPTER_UNAVAILABLE',
-    `${label} runs in Atomic Chat’s WSL distribution, which is not set up on this computer yet.`
+    `${label} runs in EitnyChat’s WSL distribution, which is not set up on this computer yet.`
   )
 
 /**
@@ -432,7 +432,7 @@ function wireWindowsManagedEngine<S extends ManagedEngineSettings>(
         instanceId: options.instanceId,
         scope: options.scope,
         allowedHosts: options.trustedHosts,
-        // SELinux is not enforcing in Atomic Chat's Ubuntu guest; never used, but must be in the guest.
+        // SELinux is not enforcing in EitnyChat's Ubuntu guest; never used, but must be in the guest.
         selinuxDataRoot: guest.paths.root,
         emit: options.emit,
         log: options.log,

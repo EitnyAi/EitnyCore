@@ -1,5 +1,5 @@
 /**
- * `@atomic-chat/core/litert-host`: the one entry of the hidden `litert-host` mode (change
+ * `@eitnyai/core/litert-host`: the one entry of the hidden `litert-host` mode (change
  * `add-litert-lm-runtime`, design D1). The core binaries and any program that embeds the core as a
  * library (`atc`) hand it the arguments after `litert-host` before they parse their own commands,
  * because `liteRtHostCommand` starts the host as `<this program> litert-host …`.

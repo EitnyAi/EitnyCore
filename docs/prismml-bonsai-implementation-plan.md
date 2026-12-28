@@ -12,7 +12,7 @@ Reading guide: product scope and model policy are in sections 1–3; architectur
 
 ## 1. Outcome and scope
 
-A user finds a Bonsai model in the Hub, selects it, and can install the required PrismML engine and the compatible model files through one guided flow. Atomic Core chooses the engine build and model packing for the user's actual hardware. The installed model then works in the normal chat UI and through the existing public API.
+A user finds a Bonsai model in the Hub, selects it, and can install the required PrismML engine and the compatible model files through one guided flow. Eitny Core chooses the engine build and model packing for the user's actual hardware. The installed model then works in the normal chat UI and through the existing public API.
 
 The agreed engine is **PrismML's llama.cpp fork on every supported desktop OS**, including **Metal on Apple Silicon**. This work does not add a Bonsai MLX runtime. Intel Macs use a validated CPU build. There is no Docker, WSL, Python environment, source compilation, or vendor demo installer in the end-user installation flow.
 
@@ -285,7 +285,7 @@ Reuse existing `AtomicCoreError` codes where they express the outcome. Proposed 
 | Download in progress | Separate engine/model/projector progress under the selected model; navigation is safe; cancel/retry available where valid. |
 | Ready | “New chat” uses `atomic-prism` and the selected file. Do not change the user's global default model/provider. |
 | Unsupported/ambiguous file or host | Explain the actual cause and offer compatible file, validated fallback, or rescan. Keep unrelated model actions working. |
-| Older attached core | Feature is unavailable with “Update Atomic Core”; do not fall back to upstream for a Prism-required file. |
+| Older attached core | Feature is unavailable with “Update Eitny Core”; do not fall back to upstream for a Prism-required file. |
 
 Use `ImageSetupCard.tsx` and `useImageEngine.ts` as UX references. Add a focused text-model setup store/hook rather than importing image-generation state. Keep locale strings in existing locale files, keyboard/focus behavior accessible, and the primary action visible at small window sizes. Use the app's UI layout and real-browser verification rules.
 

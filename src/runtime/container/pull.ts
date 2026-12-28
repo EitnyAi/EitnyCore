@@ -8,7 +8,7 @@
  * `.total` into a single running total and reports it after each update. See
  * `docs/decisions/2026-09-28-pull-the-model-image-over-the-docker-engine-api.md`.
  *
- * On Windows the Engine API is inside Atomic Chat's WSL distribution, and its socket never leaves it
+ * On Windows the Engine API is inside EitnyChat's WSL distribution, and its socket never leaves it
  * (change `add-tensorrt-llm-windows`, design D4): `pullImageWithCurl` asks the same endpoint from
  * inside the guest — `curl --unix-socket` as one argv through the WSL transport, its stdout streamed
  * back — and reads the stream with the same tracker, so progress and failures mean the same thing.

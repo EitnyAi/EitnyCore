@@ -111,7 +111,7 @@ const request = (over: Record<string, unknown> = {}): Record<string, unknown> =>
   parameters_digest: ENABLE_WSL_PARAMETERS_DIGEST,
   nonce: 'once-7',
   expected_operation_revision: 4,
-  data_folder: 'C:/Users/ada/AppData/Roaming/Atomic Chat/data',
+  data_folder: 'C:/Users/ada/AppData/Roaming/EitnyChat/data',
   parameters: {},
   ...over,
 })

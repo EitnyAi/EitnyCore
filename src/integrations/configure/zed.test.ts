@@ -30,7 +30,7 @@ describe('configureZed', () => {
     home = await makeAgentHome()
     await configureZed(agentInput(home.fs, { model: '' }))
     const root = await settings()
-    expect(root.language_models.openai_compatible['Atomic Chat'].available_models).toEqual([])
+    expect(root.language_models.openai_compatible['EitnyChat'].available_models).toEqual([])
     expect(root).not.toHaveProperty('agent')
   })
 
@@ -45,7 +45,7 @@ describe('configureZed', () => {
     home = await makeAgentHome()
     await home.seed(PATH, '{"agent": "v2"}')
     await configureZed(agentInput(home.fs))
-    expect((await settings()).agent.default_model.provider).toBe('Atomic Chat')
+    expect((await settings()).agent.default_model.provider).toBe('EitnyChat')
   })
 
   it('replaces an openai_compatible map that is not an object, keeping sibling providers', async () => {
@@ -54,7 +54,7 @@ describe('configureZed', () => {
     await configureZed(agentInput(home.fs))
     const models = (await settings()).language_models
     expect(models.ollama).toEqual({ api_url: 'x' })
-    expect(Object.keys(models.openai_compatible)).toEqual(['Atomic Chat'])
+    expect(Object.keys(models.openai_compatible)).toEqual(['EitnyChat'])
   })
 
   it('accepts comments, because Zed does', async () => {
@@ -80,17 +80,17 @@ describe('configureZed', () => {
   it('writes the served window, a quarter of it for output, and no image input', async () => {
     home = await makeAgentHome()
     await configureZed({ ...agentInput(home.fs), contextLength: 16384 })
-    const [entry] = (await settings()).language_models.openai_compatible['Atomic Chat'].available_models
+    const [entry] = (await settings()).language_models.openai_compatible['EitnyChat'].available_models
     expect(entry.max_tokens).toBe(16384)
     expect(entry.max_output_tokens).toBe(4096)
     expect(entry.capabilities.images).toBe(false)
 
     // Every Connect rewrites it; unknown falls back to what Zed always got (it needs a value).
     await configureZed({ ...agentInput(home.fs), contextLength: 131072 })
-    let models = (await settings()).language_models.openai_compatible['Atomic Chat'].available_models
+    let models = (await settings()).language_models.openai_compatible['EitnyChat'].available_models
     expect([models[0].max_tokens, models[0].max_output_tokens]).toEqual([131072, 8192])
     await configureZed(agentInput(home.fs))
-    models = (await settings()).language_models.openai_compatible['Atomic Chat'].available_models
+    models = (await settings()).language_models.openai_compatible['EitnyChat'].available_models
     expect([models[0].max_tokens, models[0].max_output_tokens]).toEqual([32768, 8192])
   })
 
@@ -103,7 +103,7 @@ describe('configureZed', () => {
     expect(JSON.parse((await home.read(`${PATH}.atomic-chat-backup.json`)) ?? '{}')).toEqual({
       [ZED_DEFAULT_MODEL_KEY]: user,
     })
-    expect((await settings()).agent.default_model).toEqual({ provider: 'Atomic Chat', model: 'gemma' })
+    expect((await settings()).agent.default_model).toEqual({ provider: 'EitnyChat', model: 'gemma' })
   })
 
   it('keeps no backup when the user had no default model', async () => {

@@ -3,7 +3,7 @@
  * сообщает расположение хранилища"; change `add-vllm-runtime`, design D4 — before it, `tensorrt-llm`'s
  * own folder, change `add-tensorrt-llm-windows`, task 2.8). One answer, from core, on every platform,
  * so a client never derives the folder itself: on Linux the data folder's `<data>/managed-models`; on
- * Windows the scope's folder in Atomic Chat's WSL distribution,
+ * Windows the scope's folder in EitnyChat's WSL distribution,
  * `\\wsl.localhost\<distribution>\var\lib\atomic-chat\scopes\<scope_key>\managed-models`, created
  * (and handed to uid 1000) before a client writes into it. The free space on Windows is the smaller of
  * the guest's own and the Windows volume's that holds the distribution's disk image: the guest's disk
@@ -56,7 +56,7 @@ export async function windowsModelLocation(deps: WindowsModelLocationDeps): Prom
   if (record === null) {
     throw new AtomicCoreError(
       'MANAGED_ADAPTER_UNAVAILABLE',
-      'TensorRT-LLM models live in Atomic Chat’s WSL distribution, which is not set up yet.'
+      'TensorRT-LLM models live in EitnyChat’s WSL distribution, which is not set up yet.'
     )
   }
   const key = await deps.scopeKey()
@@ -66,7 +66,7 @@ export async function windowsModelLocation(deps: WindowsModelLocationDeps): Prom
   await ensureGuestScope(transport, key).catch((error: unknown) => {
     throw new AtomicCoreError(
       'MANAGED_ADAPTER_UNAVAILABLE',
-      'Atomic Chat’s WSL distribution does not answer; set the environment up again.',
+      'EitnyChat’s WSL distribution does not answer; set the environment up again.',
       error instanceof Error ? error.message : String(error)
     )
   })

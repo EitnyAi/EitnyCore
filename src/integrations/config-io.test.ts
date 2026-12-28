@@ -111,7 +111,7 @@ describe('shell rc selection', () => {
 describe('renderMarkedEnvBlock', () => {
   // Each env-var agent owns a one-line marker that both opens and closes its region, so two agents
   // writing the same rc file never eat each other's block.
-  const MARKER = '# Atomic Chat - Goose Config'
+  const MARKER = '# EitnyChat - Goose Config'
 
   it('writes the block alone into an empty file, blank line before the closing marker included', () => {
     expect(renderMarkedEnvBlock('', MARKER, 'GOOSE_', [{ key: 'GOOSE_MODEL', value: 'm' }])).toBe(
@@ -273,7 +273,7 @@ describe('nodeConfigFs', () => {
     const root = await home()
     const fs = nodeConfigFs(root)
     await writeFile(join(root, '.zshenv'), 'export PATH=/x\n')
-    await writeMarkedEnvToShell(fs, '/bin/zsh', 'darwin', '# Atomic Chat - OpenHands Config', 'LLM_', [
+    await writeMarkedEnvToShell(fs, '/bin/zsh', 'darwin', '# EitnyChat - OpenHands Config', 'LLM_', [
       { key: 'LLM_MODEL', value: 'openai/m' },
     ])
     const rc = await fs.read('.zshenv')

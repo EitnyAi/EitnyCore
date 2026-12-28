@@ -1,5 +1,5 @@
 /**
- * Getting the rootfs Atomic Chat imports as its own WSL distribution (change
+ * Getting the rootfs EitnyChat imports as its own WSL distribution (change
  * `add-tensorrt-llm-windows`, task 2.5; spec "Подменённый rootfs"): downloaded from the manifest's
  * HTTPS URL into a `.part` file while its sha256 is computed, and renamed into place only when that
  * matches the manifest — otherwise the file is deleted and the setup fails before anything is imported.

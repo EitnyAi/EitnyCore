@@ -27,7 +27,7 @@ import {
 import type { OpenAiVideo, VideoPathMatch } from './videos-params.js'
 import { readBody } from './wire.js'
 
-export const NO_VIDEO_MODEL_MESSAGE = 'No video model loaded. Load a video model in Atomic Chat first.'
+export const NO_VIDEO_MODEL_MESSAGE = 'No video model loaded. Load a video model in EitnyChat first.'
 export const VIDEO_CONTENT_TYPE = 'video/webm'
 export const MP4_CONTENT_TYPE = 'video/mp4'
 /** How much of the gallery a listing looks at: the newest clips, which is what a client pages through. */

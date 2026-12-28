@@ -18,7 +18,7 @@ describe('configuring Droid', () => {
     await home.seed(
       PATH,
       JSON.stringify({
-        customModels: [{ displayName: 'A' }, { displayName: 'B' }, { displayName: 'Atomic Chat' }],
+        customModels: [{ displayName: 'A' }, { displayName: 'B' }, { displayName: 'EitnyChat' }],
       })
     )
     await configureDroid(agentInput(home.fs))
@@ -28,7 +28,7 @@ describe('configuring Droid', () => {
     expect(written.customModels.map((m: { displayName: string }) => m.displayName)).toEqual([
       'A',
       'B',
-      'Atomic Chat',
+      'EitnyChat',
     ])
   })
 

@@ -1,8 +1,6 @@
 name: ci
 
 on:
-  push:
-    branches: [main]
   pull_request:
   merge_group:
   # No schedule: the live suites run when someone dispatches this workflow, against the newest

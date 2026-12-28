@@ -52,10 +52,10 @@ export async function exposeAtomicEngine(
           data: [{ id: model, object: 'model', owned_by: 'atomic-engine', context_length: context }],
         })
       if (path !== '/v1/chat/completions' || req.method !== 'POST')
-        throw notServed(req.method ?? 'GET', path ?? '/', 'Atomic Engine')
+        throw notServed(req.method ?? 'GET', path ?? '/', 'Eitny Engine')
       const body = await readJsonBody(req)
       if (isRecord(body) && body.model !== undefined && body.model !== model)
-        throw invalidRequest('Unknown Atomic Engine session model.', 'model')
+        throw invalidRequest('Unknown Eitny Engine session model.', 'model')
       await lock.run(async () => {
         if (shutdown.signal.aborted || requestAborted(req, res)) return
         const { chat, ids, thinking } = (maya ? mayaPrompt : tokenizer.nano ? nanoPrompt : qwenPrompt)(
@@ -75,7 +75,7 @@ export async function exposeAtomicEngine(
           if (max <= 0)
             throw new OpenAiRequestError(
               400,
-              'Prompt exceeds the Atomic Engine context window.',
+              'Prompt exceeds the Eitny Engine context window.',
               'messages',
               'invalid_request_error',
               'context_length_exceeded'
@@ -155,7 +155,7 @@ export async function exposeAtomicEngine(
       const error =
         e instanceof OpenAiRequestError
           ? e
-          : new OpenAiRequestError(500, e instanceof Error ? e.message : 'Atomic Engine generation failed.')
+          : new OpenAiRequestError(500, e instanceof Error ? e.message : 'Eitny Engine generation failed.')
       if (res.headersSent) res.end('data: ' + JSON.stringify(error.body) + '\n\n' + SSE_DONE)
       else sendOpenAiError(res, error)
     })

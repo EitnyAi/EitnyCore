@@ -787,7 +787,7 @@ export function manifestKinds(layout: DataLayout): {
       cacheFile: join(layout.provider('litert-lm').root, 'litert-lm-manifest.cache.json'),
     },
     'atomic-engine': {
-      label: 'Atomic Engine manifest',
+      label: 'Eitny Engine manifest',
       url: 'https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/atomic-engine-manifest.json',
       urlEnv: 'ATOMIC_ENGINE_MANIFEST_URL',
       parse: parseAtomicManifest,
@@ -798,7 +798,7 @@ export function manifestKinds(layout: DataLayout): {
           for (const release of next.manifest.releases) {
             const old = previous.manifest.releases.find((r) => r.tag === release.tag)
             if (old && !isDeepStrictEqual(old, release))
-              throw new Error('Atomic Engine release changed: ' + release.tag)
+              throw new Error('Eitny Engine release changed: ' + release.tag)
           }
         },
       },

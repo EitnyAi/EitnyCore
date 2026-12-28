@@ -38,7 +38,7 @@ describe('configureOpenclaude', () => {
     expect(Date.parse(createdAt)).toBeLessThanOrEqual(Date.now() + 1000)
   })
 
-  it("replaces our profile by its id and leaves the user's own Atomic Chat profile alone", async () => {
+  it("replaces our profile by its id and leaves the user's own EitnyChat profile alone", async () => {
     home = await makeAgentHome()
     await home.seed(
       CONFIG,

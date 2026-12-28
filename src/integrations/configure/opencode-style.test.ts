@@ -11,7 +11,7 @@ const BACKUP = `${PATH}.atomic-chat-backup.json`
 const JSONC = '.config/demo/demo.jsonc'
 const JSONC_TARGET = { file: JSONC, others: [PATH] }
 /** A config an earlier Connect left pointing at us. */
-const CONNECTED = '{"model": "atomic/old", "provider": {"atomic": {"name": "Atomic Chat"}}}'
+const CONNECTED = '{"model": "atomic/old", "provider": {"atomic": {"name": "EitnyChat"}}}'
 
 let home: AgentHome
 afterEach(async () => {
@@ -70,7 +70,7 @@ describe('writeOpencodeStyleConfig', () => {
     await writeOpencodeStyleConfig(agentInput(h.fs), TARGET, SPEC)
     const parsed = await readJson(h, PATH)
     expect(parsed.theme).toBe('dracula')
-    expect(parsed.provider.atomic.name).toBe('Atomic Chat')
+    expect(parsed.provider.atomic.name).toBe('EitnyChat')
   })
 
   it('addresses a home directory whose path contains a space and non-ASCII characters', async () => {
@@ -192,7 +192,7 @@ describe('the file beside the one Connect writes', () => {
     const h = await fresh()
     await h.seed(
       PATH,
-      '{"model": "atomic/old", "provider": {"atomic": {"name": "Atomic Chat"}, "openrouter": {}}, "theme": "nord"}'
+      '{"model": "atomic/old", "provider": {"atomic": {"name": "EitnyChat"}, "openrouter": {}}, "theme": "nord"}'
     )
     await h.seed(BACKUP, '{"previous": {"model": "openrouter/x"}}')
     await writeOpencodeStyleConfig(agentInput(h.fs, { model: 'm' }), JSONC_TARGET, SPEC)
@@ -203,7 +203,7 @@ describe('the file beside the one Connect writes', () => {
     })
     const written = await readJson(h, JSONC)
     expect(written.model).toBe('atomic/m')
-    expect(written.provider.atomic.name).toBe('Atomic Chat')
+    expect(written.provider.atomic.name).toBe('EitnyChat')
   })
 
   it('leaves it byte for byte when nothing in it is ours', async () => {

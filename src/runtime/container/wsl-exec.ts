@@ -1,5 +1,5 @@
 /**
- * The Docker executor's two host-side seams, pointed into Atomic Chat's WSL distribution (change
+ * The Docker executor's two host-side seams, pointed into EitnyChat's WSL distribution (change
  * `add-tensorrt-llm-windows`, task 2.6, design D3/D5): every docker argv `argv.ts` builds runs as the
  * guest's root through `wsl.exe --exec` — the guest's own `/usr/bin/docker` on its system socket, no
  * shell, no `docker` group — and every mount source is `realpath`-ed in the guest's filesystem, where

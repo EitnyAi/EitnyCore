@@ -37,7 +37,7 @@ describe('configureOpencode', () => {
     home = await makeAgentHome()
     await home.seed(
       PATH,
-      '{"theme":"x","model":"atomic/old","provider":{"atomic":{"name":"Atomic Chat"},"ollama":{}}}'
+      '{"theme":"x","model":"atomic/old","provider":{"atomic":{"name":"EitnyChat"},"ollama":{}}}'
     )
     await home.seed(
       '.config/opencode/opencode.jsonc',

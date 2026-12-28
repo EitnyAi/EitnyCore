@@ -1,6 +1,6 @@
 /**
  * The Windows environment's own record (change `add-tensorrt-llm-windows`, design D9): which WSL
- * distribution Atomic Chat imported, where its disk lives, and which environment manifest it was
+ * distribution EitnyChat imported, where its disk lives, and which environment manifest it was
  * imported by. One file, `environment.json` in the shared managed root (`ManagedSharedPaths
  * .environmentFile`), so the app's core and the CLI's core agree on one distribution per Windows user.
  *

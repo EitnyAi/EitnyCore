@@ -1,6 +1,6 @@
 /**
  * `windows.enable-wsl` (change `add-tensorrt-llm-windows`, task 2.4, design D2): the one privileged
- * thing Atomic Chat ever asks for on Windows. The app runs `atomic-chat-core.exe host-step exec
+ * thing EitnyChat ever asks for on Windows. The app runs `atomic-chat-core.exe host-step exec
  * <request>` through UAC; the executor runs exactly `wsl --install`, then `wsl --status`, which says
  * whether a WSL 2 VM can start now or only after a restart.
  *
@@ -9,7 +9,7 @@
  * Subsystem for Linux is not installed" to `--install --no-distribution` and to `--update` alike in
  * the live acceptance (build 26200). The cost, accepted by the owner (2026-10-02): Windows also
  * installs its default Ubuntu distribution, which may open its own first-run console after the
- * restart. Atomic Chat never uses it; its own distribution is still imported unelevated afterwards.
+ * restart. EitnyChat never uses it; its own distribution is still imported unelevated afterwards.
 
  * It takes no parameter. Nothing a client, a request file or a person could choose reaches the
  * elevated process: no distribution name, no path, no flag. And it never runs `wsl.exe` with a

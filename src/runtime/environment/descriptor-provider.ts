@@ -171,7 +171,7 @@ const noCachedDescriptor = (label: string): AtomicCoreError =>
 const updateRequired = (label: string, descriptorId: string): AtomicCoreError =>
   new AtomicCoreError(
     'MANAGED_METADATA_INVALID',
-    `This ${label} engine release requires a newer version of Atomic Chat; update required.`,
+    `This ${label} engine release requires a newer version of EitnyChat; update required.`,
     descriptorId
   )
 

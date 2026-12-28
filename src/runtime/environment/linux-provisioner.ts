@@ -96,7 +96,7 @@ export interface HostView {
   gpus: GpuFacts[]
   blockers: ManagedBlocker[]
   selinux: boolean | null
-  /** Windows only: Atomic Chat's own distribution, once imported (change `add-tensorrt-llm-windows`). */
+  /** Windows only: EitnyChat's own distribution, once imported (change `add-tensorrt-llm-windows`). */
   distribution?: EnvironmentDistribution | null
   /**
    * Windows only: the WSL VM's memory as the guest reads it (`/proc/meminfo`), which the model check

@@ -1,7 +1,7 @@
 /**
  * What a Linux machine can already do, read without changing any of it.
  *
- * The answer this produces decides whether Atomic Chat asks for a password at all. A machine that
+ * The answer this produces decides whether EitnyChat asks for a password at all. A machine that
  * already runs containers on its GPU — which describes most people who would want this engine — is
  * adopted exactly as it is: no packages, no daemon restart, no prompt. Everything else is a list of
  * what would have to be added, shown before the system asks for authorization. Turning these facts

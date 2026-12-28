@@ -29,8 +29,8 @@ describe('scrubText', () => {
   })
 
   it('replaces the data folder before the home folder, in both slash styles', () => {
-    const context = { dataFolder: 'C:\\Users\\misha\\Atomic Chat\\data', homeDir: 'C:\\Users\\misha' }
-    expect(scrubText('C:/Users/misha/Atomic Chat/data/models/a.gguf', context)).toBe('<data>/models/a.gguf')
+    const context = { dataFolder: 'C:\\Users\\misha\\EitnyChat\\data', homeDir: 'C:\\Users\\misha' }
+    expect(scrubText('C:/Users/misha/EitnyChat/data/models/a.gguf', context)).toBe('<data>/models/a.gguf')
     expect(scrubText('C:\\Users\\misha\\Desktop\\b.gguf', context)).toBe('~\\Desktop\\b.gguf')
   })
 

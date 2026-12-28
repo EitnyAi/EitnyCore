@@ -170,7 +170,7 @@ export interface DataLayout {
   serverStateFile: string
   chatgptAuthFile: string
   /**
-   * The tunnel journal Atomic Chat 2.0.40's Rust wrote (`{pid, started_at_secs}`) and reaped at its own
+   * The tunnel journal EitnyChat 2.0.40's Rust wrote (`{pid, started_at_secs}`) and reaped at its own
    * startup. The app no longer reads it, so the core reaps it once and removes it; nothing writes it.
    */
   legacyRemoteAccessTunnel: string

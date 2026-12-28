@@ -1,8 +1,8 @@
 /**
- * Undo what earlier Atomic Chat versions wrote into Codex's shared `config.toml`.
+ * Undo what earlier EitnyChat versions wrote into Codex's shared `config.toml`.
  *
  * Until the profile file (`codex.ts`), the Codex writer edited `<codex_home>/config.toml` itself,
- * inside `# >>> Atomic Chat (managed) >>>` … `# <<< Atomic Chat (managed) <<<` regions. V1 (the first
+ * inside `# >>> EitnyChat (managed) >>>` … `# <<< EitnyChat (managed) <<<` regions. V1 (the first
  * Launch page) appended one region: `[model_providers.atomic]` and `[profiles.atomic]`. V2 kept two:
  * root `model` + `model_provider = "atomic"` at the very top, `[model_providers.atomic]` at the end.
  * V2 is the incident: a user with a root `model` of their own got a duplicate key, and Codex — the CLI
@@ -79,7 +79,7 @@ function splitLines(content: string): Line[] {
 const conflict = (path: string, problem: string): { kind: 'conflict'; reason: string } => ({
   kind: 'conflict',
   reason:
-    `Atomic Chat cannot remove its old settings from ${path}: ${problem}. ` +
+    `EitnyChat cannot remove its old settings from ${path}: ${problem}. ` +
     `Remove the lines between "${ATOMIC_MANAGED_BEGIN}" and "${ATOMIC_MANAGED_END}" by hand, ` +
     'markers included, then connect Codex again.',
 })
@@ -101,7 +101,7 @@ function soleAtomicTable(value: unknown): Record<string, unknown> | undefined {
 }
 
 /**
- * The settings in one region when it holds exactly what some Atomic Chat version wrote, else
+ * The settings in one region when it holds exactly what some EitnyChat version wrote, else
  * `undefined`. Inline tables and dotted keys mean the same to Codex, so they are accepted too.
  */
 export function recogniseLegacyRegion(doc: Record<string, unknown>): CodexLegacySettings | undefined {
@@ -120,7 +120,7 @@ export function recogniseLegacyRegion(doc: Record<string, unknown>): CodexLegacy
     const provider = soleAtomicTable(doc['model_providers'])
     if (!provider || !only(provider, PROVIDER_KEYS)) return undefined
     const baseUrl = provider['base_url']
-    if (provider['name'] !== 'Atomic Chat' || typeof baseUrl !== 'string') return undefined
+    if (provider['name'] !== 'EitnyChat' || typeof baseUrl !== 'string') return undefined
     const keyed = Object.hasOwn(provider, 'env_key')
     if (keyed && provider['env_key'] !== 'ATOMIC_CHAT_API_KEY') return undefined
     found.baseUrl = baseUrl
@@ -149,7 +149,7 @@ export function planCodexConfigRepair(original: string, path: string): CodexRepa
     if (text === ATOMIC_MANAGED_BEGIN || text === ATOMIC_MANAGED_END) {
       markers.push({ index, begin: text === ATOMIC_MANAGED_BEGIN })
     } else if (text.includes(ATOMIC_MANAGED_BEGIN) || text.includes(ATOMIC_MANAGED_END)) {
-      return conflict(path, `line ${index + 1} has an Atomic Chat marker inside other text`)
+      return conflict(path, `line ${index + 1} has an EitnyChat marker inside other text`)
     }
   }
   if (markers.length === 0) return { kind: 'clean' }
@@ -184,7 +184,7 @@ export function planCodexConfigRepair(original: string, path: string): CodexRepa
       return conflict(path, `${where} is not valid TOML (${parserMessage(e)})`)
     }
     const settings = recogniseLegacyRegion(doc)
-    if (!settings) return conflict(path, `${where} has settings Atomic Chat never writes`)
+    if (!settings) return conflict(path, `${where} has settings EitnyChat never writes`)
     found.push(settings)
   }
   // V2 split one setup over two regions: the model in the head, the endpoint in the tail.
@@ -221,7 +221,7 @@ export function planCodexConfigRepair(original: string, path: string): CodexRepa
     return {
       kind: 'conflict',
       reason:
-        `${path} would still not be valid TOML after removing Atomic Chat's settings: ` +
+        `${path} would still not be valid TOML after removing EitnyChat's settings: ` +
         `${parserMessage(e)}${at}. Fix the file, or remove the lines between "${ATOMIC_MANAGED_BEGIN}" ` +
         `and "${ATOMIC_MANAGED_END}" by hand, markers included, then connect Codex again.`,
     }
@@ -246,7 +246,7 @@ async function readOrFail(fs: ConfigFs, path: string): Promise<string | undefine
 }
 
 /**
- * Remove every legacy Atomic Chat region from `<dir>/config.toml`. Returns a conflict rather than
+ * Remove every legacy EitnyChat region from `<dir>/config.toml`. Returns a conflict rather than
  * throwing for a file it will not touch; throws only when the file could not be read, backed up or
  * written. Either way a file that was not repaired is exactly as it was.
  */
@@ -272,7 +272,7 @@ export async function repairLegacyCodexConfig(
   }
   // Another program (Codex itself, an editor) may have saved the file while we were deciding.
   if ((await readOrFail(fs, path)) !== original) {
-    return conflict(path, 'it changed while Atomic Chat was reading it')
+    return conflict(path, 'it changed while EitnyChat was reading it')
   }
 
   const options = mode === undefined ? {} : { mode }
@@ -285,7 +285,7 @@ export async function repairLegacyCodexConfig(
   } catch (e) {
     throw new AtomicCoreError(
       'IO_ERROR',
-      `Could not back up ${path} before removing Atomic Chat's old settings from it, so it was left as it was.`,
+      `Could not back up ${path} before removing EitnyChat's old settings from it, so it was left as it was.`,
       (e as Error).message
     )
   }

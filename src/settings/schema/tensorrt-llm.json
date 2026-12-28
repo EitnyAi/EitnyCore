@@ -26,7 +26,7 @@
   {
     "key": "max_output_tokens",
     "title": "Max Output Tokens",
-    "description": "Longest reply per request. Atomic Chat caps each request's max_tokens to this value on its way to the model; it is not an engine setting. Must be less than the context length. Applies from the next model load.",
+    "description": "Longest reply per request. EitnyChat caps each request's max_tokens to this value on its way to the model; it is not an engine setting. Must be less than the context length. Applies from the next model load.",
     "controllerType": "input",
     "controllerProps": {
       "value": 4096,

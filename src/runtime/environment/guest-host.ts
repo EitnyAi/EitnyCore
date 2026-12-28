@@ -1,5 +1,5 @@
 /**
- * Atomic Chat's own WSL distribution, seen as a Linux host (change `add-tensorrt-llm-windows`,
+ * EitnyChat's own WSL distribution, seen as a Linux host (change `add-tensorrt-llm-windows`,
  * design D1): the same `LinuxProbeDeps` the Linux provisioner reads a machine through, answered by
  * commands run in the guest through the WSL transport — so `probeLinux` and `assessLinux` judge the
  * guest exactly as they judge a Linux host, and nothing about Docker or the toolkit is written twice.

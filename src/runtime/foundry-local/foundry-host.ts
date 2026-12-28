@@ -1,5 +1,5 @@
 /**
- * `@atomic-chat/core/foundry-host`: the one entry of the hidden `foundry-host` mode (change
+ * `@eitnyai/core/foundry-host`: the one entry of the hidden `foundry-host` mode (change
  * close-cli-core-gaps, design D1). The core binaries and any program that embeds the core as a library
  * (`atc`) hand it the arguments after `foundry-host` before they parse their own commands, because
  * `foundryHostCommand` starts the host as `<this program> foundry-host …`.

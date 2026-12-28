@@ -58,7 +58,7 @@ export class AtomicProcess {
         if (this.state === 'starting' && this.maya)
           this.readyError ||= this.stderrTail.trim() || 'Maya exited during startup.'
         this.state = 'stopped'
-        this.reject(new Error('Atomic Engine exited.'))
+        this.reject(new Error('Eitny Engine exited.'))
         resolve()
       })
     )
@@ -126,10 +126,10 @@ export class AtomicProcess {
         throw new Error('Maya did not activate all requested features.')
       const reported = Number(arg)
       if (!/^\d+$/.test(arg ?? '') || !Number.isSafeInteger(reported))
-        throw new Error('Invalid Atomic Engine context.')
+        throw new Error('Invalid Eitny Engine context.')
       if (typeof this.context === 'number') {
         if (reported < this.context)
-          throw new Error('Atomic Engine reported a smaller context than requested.')
+          throw new Error('Eitny Engine reported a smaller context than requested.')
       } else {
         if (reported < 2 || reported > this.context.cap)
           throw new Error('Nano context is outside the manifest limits.')
@@ -144,14 +144,14 @@ export class AtomicProcess {
       this.reject(new Error(line.slice(4, 516)))
     } else if (frame === 'T' || frame === 'DONE') {
       const current = this.active
-      if (!current || !/^\d+$/.test(arg ?? '')) throw new Error('Invalid Atomic Engine generation frame.')
+      if (!current || !/^\d+$/.test(arg ?? '')) throw new Error('Invalid Eitny Engine generation frame.')
       if (frame === 'T') {
         current.count++
         current.token(Number(arg))
         return
       }
       if (Number(arg) !== current.count || Number(prompt) !== current.prompt || !reason)
-        throw new Error('Invalid Atomic Engine completion.')
+        throw new Error('Invalid Eitny Engine completion.')
       this.active = undefined
       if (this.maya)
         this.maya.log?.(
@@ -165,7 +165,7 @@ export class AtomicProcess {
             line.split(' ')[4]
         )
       if (!['stop', 'length', 'cancel', 'context', 'context_length'].includes(reason))
-        current.fail(new Error('Atomic Engine ended generation: ' + reason))
+        current.fail(new Error('Eitny Engine ended generation: ' + reason))
       else current.done({ count: current.count, reason })
     }
   }
@@ -179,7 +179,7 @@ export class AtomicProcess {
   ) {
     signal.throwIfAborted()
     const child = this.child
-    if (!child || this.state !== 'ready' || this.active) throw new Error('Atomic Engine is unavailable.')
+    if (!child || this.state !== 'ready' || this.active) throw new Error('Eitny Engine is unavailable.')
     const args = Object.entries({
       temperature: sampler.temperature,
       top_p: sampler.topP,

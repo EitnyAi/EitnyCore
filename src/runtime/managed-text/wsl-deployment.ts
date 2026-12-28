@@ -1,6 +1,6 @@
 /**
  * The Windows `ManagedDeployment` (change `add-tensorrt-llm-windows`, task 2.7, design D7): the
- * model container runs in Atomic Chat's WSL distribution and publishes its port on the guest's
+ * model container runs in EitnyChat's WSL distribution and publishes its port on the guest's
  * `127.0.0.1` with a port Docker picks there (`127.0.0.1::<container port>`) — a port free on Windows'
  * loopback says nothing about the guest's — read back with `docker port`. Windows reaches it through
  * WSL's localhost forwarding, which is checked rather than assumed: the lifecycle asks the engine

@@ -1,6 +1,6 @@
 import type { FailureDiagnostic } from './diagnostics.js'
 /**
- * Error codes shared with the Atomic Chat app. The app matches on `code` verbatim
+ * Error codes shared with the EitnyChat app. The app matches on `code` verbatim
  * (`extractModelErrorMessage`, `classifyDownloadFailure`), so these strings are a wire contract.
  *
  * Source of truth in the app: src-tauri/plugins/tauri-plugin-llamacpp-upstream/src/error.rs,

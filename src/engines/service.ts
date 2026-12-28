@@ -47,7 +47,7 @@ export interface EngineRemoveOptions {
  * audio.cpp everywhere, MLX on macOS, Foundry Local where its platform rule holds (`foundryLocal`, change
  * `add-foundry-local` design D7), LiteRT-LM likewise (`liteRtLm`, change `add-litert-lm-runtime`
  * design D7), GenieX on a Snapdragon X (`geniex`, change `add-geniex-runtime` design D3), a managed engine where this core offers it (Linux, Windows with
- * Atomic Chat's WSL distribution).
+ * EitnyChat's WSL distribution).
  */
 export function hostEngines(
   platform: NodeJS.Platform,

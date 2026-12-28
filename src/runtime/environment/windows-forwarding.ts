@@ -19,7 +19,7 @@ const SHUTDOWN = 'Then run wsl --shutdown in a terminal and check again.'
 /** `MANAGED_PREREQUISITE_BLOCKED` / `wsl-localhost-forwarding`, with what to change in `.wslconfig`. */
 export function localhostForwardingError(config: WslConfigFacts): AtomicCoreError {
   const lead =
-    'Windows cannot reach the TensorRT-LLM engine: it answers inside the Atomic Chat WSL distribution, but WSL does not forward its port to this computer’s 127.0.0.1.'
+    'Windows cannot reach the TensorRT-LLM engine: it answers inside the EitnyChat WSL distribution, but WSL does not forward its port to this computer’s 127.0.0.1.'
   const fix =
     config.localhost_forwarding === false
       ? `Your %UserProfile%\\.wslconfig turns this off: in its [wsl2] section, set localhostForwarding=true (or remove that line). ${SHUTDOWN}`
@@ -85,7 +85,7 @@ export async function checkLocalhostForwarding(deps: ForwardingCheckDeps): Promi
     if (!inside) {
       throw new AtomicCoreError(
         'IO_ERROR',
-        'A test listener could not be started in the Atomic Chat distribution to check WSL’s localhost forwarding.',
+        'A test listener could not be started in the EitnyChat distribution to check WSL’s localhost forwarding.',
         `port ${port}`
       )
     }

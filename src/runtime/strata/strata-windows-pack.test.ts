@@ -23,7 +23,7 @@ async function fixture(modelDir: string) {
 }
 
 it.each([
-  [String.raw`\\?\C:\Atomic Chat\モデル`, String.raw`C:\Atomic Chat\モデル`],
+  [String.raw`\\?\C:\EitnyChat\モデル`, String.raw`C:\EitnyChat\モデル`],
   [String.raw`\\?\UNC\server\models\DeepSeek`, String.raw`\\server\models\DeepSeek`],
 ])('uses a normal Windows directory in the launch copy of %s', async (modelDir, ordinary) => {
   const { prepared, pack, runtime, metadata } = await fixture(modelDir)
@@ -37,7 +37,7 @@ it.each([
 })
 
 it('reuses an ordinary Windows pack directly', async () => {
-  const { prepared, runtime } = await fixture(String.raw`C:\Atomic Chat\DeepSeek`)
+  const { prepared, runtime } = await fixture(String.raw`C:\EitnyChat\DeepSeek`)
   expect(await stageStrataWindowsPack(prepared, runtime)).toBe(false)
   await expect(stat(runtime)).rejects.toMatchObject({ code: 'ENOENT' })
 })

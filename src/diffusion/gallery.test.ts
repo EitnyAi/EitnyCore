@@ -263,7 +263,7 @@ describe('foreign PNGs', () => {
     const error = await refusal(gallery.setFlags(dir, id, { pinned: true }))
     expect(error.toJSON()).toEqual({
       code: 'JOB_NOT_FOUND',
-      message: 'That image is not an Atomic Chat gallery image.',
+      message: 'That image is not an EitnyChat gallery image.',
     })
   })
 })

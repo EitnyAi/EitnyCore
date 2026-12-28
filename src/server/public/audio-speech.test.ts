@@ -250,7 +250,7 @@ describe('POST /v1/audio/speech', () => {
     expect(music.status).toBe(503)
     expect(await errorOf(music)).toEqual({
       message:
-        'The loaded audio model (Kokoro 82M) makes music, not speech. Load a speech model in Atomic Chat first.',
+        'The loaded audio model (Kokoro 82M) makes music, not speech. Load a speech model in EitnyChat first.',
       type: 'server_error',
       param: null,
       code: 'model_not_loaded',

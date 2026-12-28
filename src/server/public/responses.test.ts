@@ -202,7 +202,7 @@ describe('/responses', () => {
   })
 })
 
-it('returns unavailable for an explicit Atomic Engine selection when only llama.cpp serves the same ID', async () => {
+it('returns unavailable for an explicit Eitny Engine selection when only llama.cpp serves the same ID', async () => {
   const publicServer = await startPublic({
     sessions: [localSession(await closedPort(), { modelId: 'qwen' })],
     selection: () => new Map([['qwen', 'atomic-engine']]),

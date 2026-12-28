@@ -65,14 +65,14 @@ const legacyOf = (vars: Readonly<Record<string, string>>, apiKey: string): strin
   legacyGooseUserVars((name) => vars[name], apiKey)
 
 const BLOCK = [
-  '# Atomic Chat - Goose Config',
+  '# EitnyChat - Goose Config',
   "export GOOSE_PROVIDER='openai'",
   "export GOOSE_MODEL='qwen3'",
   "export OPENAI_HOST='http://127.0.0.1:1337'",
   "export OPENAI_BASE_PATH='v1/chat/completions'",
   "export OPENAI_API_KEY='atomic'",
   '',
-  '# Atomic Chat - Goose Config',
+  '# EitnyChat - Goose Config',
   '',
 ].join('\n')
 
@@ -100,7 +100,7 @@ describe('configuring Goose', () => {
   it('keeps a line of the user inside the block, and a lone marker takes nothing with it', () => {
     const edited = BLOCK.replace("export GOOSE_MODEL='qwen3'\n", 'alias g=goose\n')
     expect(stripLegacyGooseBlock(`A=1\n${edited}`)).toBe('A=1\nalias g=goose\n')
-    expect(stripLegacyGooseBlock("# Atomic Chat - Goose Config\nexport OPENAI_API_KEY='sk'\n")).toBe(
+    expect(stripLegacyGooseBlock("# EitnyChat - Goose Config\nexport OPENAI_API_KEY='sk'\n")).toBe(
       "export OPENAI_API_KEY='sk'\n"
     )
     expect(stripLegacyGooseBlock('export A=1\n')).toBeUndefined()
@@ -273,7 +273,7 @@ describe('configuring Goose', () => {
     ).rejects.toMatchObject({
       code: 'IO_ERROR',
       message:
-        'Could not remove the Goose variables an earlier Atomic Chat set: Requested registry access is not allowed.',
+        'Could not remove the Goose variables an earlier EitnyChat set: Requested registry access is not allowed.',
     })
     expect(Object.fromEntries(user.vars)).toEqual(SETX)
     // The rc files are cleaned first, so a failed removal still leaves them clean.

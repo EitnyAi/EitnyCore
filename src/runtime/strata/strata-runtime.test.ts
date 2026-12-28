@@ -197,7 +197,7 @@ it('withdraws the session but keeps GPU and build occupancy after an unconfirmed
   expect(f.runtime.gpuOccupancy()).toEqual([])
   await f.runtime.shutdown()
 })
-it('rechecks a late Atomic Engine exit before a retry and blocks while the owner is still live', async () => {
+it('rechecks a late Eitny Engine exit before a retry and blocks while the owner is still live', async () => {
   const f = fixture(undefined, undefined, 'atomic-engine')
   try {
     await f.runtime.load('model')

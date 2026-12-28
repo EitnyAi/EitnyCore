@@ -51,7 +51,7 @@ export function guestModelFiles(
       if (answer.code !== 0) {
         throw new AtomicCoreError(
           'IO_ERROR',
-          'The files could not be removed in the Atomic Chat distribution.',
+          'The files could not be removed in the EitnyChat distribution.',
           answer.stderr.trim()
         )
       }

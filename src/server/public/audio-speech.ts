@@ -25,7 +25,7 @@ import { readBody } from './wire.js'
 
 /** The facade's own ceiling, as for images; the runner's six-hour one is for the studio, which shows the job. */
 export const SPEECH_TIMEOUT_MS = 30 * 60 * 1000
-export const NO_SPEECH_MODEL_MESSAGE = 'No speech model loaded. Load a speech model in Atomic Chat first.'
+export const NO_SPEECH_MODEL_MESSAGE = 'No speech model loaded. Load a speech model in EitnyChat first.'
 export const AUDIO_BACKEND_LABEL = 'atomic-audio'
 
 const MAKES: Readonly<Record<Exclude<AudioMode, 'speech'>, string>> = {
@@ -81,7 +81,7 @@ export async function serveAudioSpeech(ex: Exchange, timeoutMs = SPEECH_TIMEOUT_
         ex,
         503,
         errorBody(
-          `The loaded audio model (${loaded.displayName}) makes ${MAKES[loaded.mode]}, not speech. Load a speech model in Atomic Chat first.`,
+          `The loaded audio model (${loaded.displayName}) makes ${MAKES[loaded.mode]}, not speech. Load a speech model in EitnyChat first.`,
           'server_error',
           'model_not_loaded',
           null

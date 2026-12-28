@@ -210,8 +210,7 @@ describe.skipIf(!CAN_INSTALL_FAKE_BACKEND)('launching an agent', () => {
         )
       ).rejects.toMatchObject({
         code: 'IO_ERROR',
-        details:
-          'Codex CLI 0.133.0 is too old for Atomic Chat. Update it to 0.134 or newer and connect again.',
+        details: 'Codex CLI 0.133.0 is too old for EitnyChat. Update it to 0.134 or newer and connect again.',
       })
       expect(ran, 'Codex is not run').toEqual([])
       await expect(readdir(join(data.root, '.codex'))).rejects.toMatchObject({ code: 'ENOENT' })

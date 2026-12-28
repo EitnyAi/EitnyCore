@@ -12,7 +12,7 @@
  * OpenClaude routes us through its OpenAI-compatible shim and sends the profile's `apiKey` as a
  * bearer token, so the server's key goes into the profile (`atomic` for a keyless server) — without
  * it a keyed server answers 401. Our profile is matched by its id only: one the user made from
- * OpenClaude's own Atomic Chat preset is theirs. With a known window the profile carries
+ * OpenClaude's own EitnyChat preset is theirs. With a known window the profile carries
  * `maxContextLength`, and the global `env` an output cap for the model (a profile has no output
  * setting). The global `env` also gets empty values for the shell variables that would make
  * OpenClaude skip its active profile: it applies that `env` before deciding. What every key held
@@ -85,7 +85,7 @@ function writesFor(input: ConfigureInput): JsonWrite[] {
   const window = contextLength !== undefined && contextLength > 0 ? contextLength : undefined
   const profile: JsonObject = {
     id: ATOMIC_PROFILE_ID,
-    name: 'Atomic Chat',
+    name: 'EitnyChat',
     provider: PROVIDER,
     apiKey: keyOr(apiKey, 'atomic'),
     baseUrl: apiUrl,

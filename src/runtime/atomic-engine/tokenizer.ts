@@ -57,7 +57,7 @@ export class QwenTokenizer {
     readonly nano = false
   ) {
     if (!tokens.length || !merges.length || tokens.length !== types.length || !end.size)
-      throw new Error('Incomplete Atomic Engine vocabulary.')
+      throw new Error('Incomplete Eitny Engine vocabulary.')
     this.ids = new Map(tokens.map((t, i) => [t, i]))
     this.ranks = new Map(merges.map((m, i) => [m, i]))
     for (const token of nano
@@ -91,7 +91,7 @@ export class QwenTokenizer {
       ) ||
       metadata[prefix + 'model'] !== 'gpt2'
     )
-      throw new Error('Unsupported Atomic Engine tokenizer.')
+      throw new Error('Unsupported Eitny Engine tokenizer.')
     return new QwenTokenizer(
       arrays?.[prefix + 'tokens'] ?? [],
       arrays?.[prefix + 'merges'] ?? [],
@@ -152,7 +152,7 @@ export class QwenTokenizer {
   decode(id: number): Uint8Array {
     if (this.end.has(id)) return Buffer.alloc(0)
     const token = this.tokens[id]
-    if (token === undefined) throw new Error('Unknown token ID from Atomic Engine.')
+    if (token === undefined) throw new Error('Unknown token ID from Eitny Engine.')
     if (this.nano && token === '[THINK]') return Buffer.from('<think>')
     if (this.nano && token === '[/THINK]') return Buffer.from('</think>')
     if (this.types[id] !== 1) return Buffer.from(token)

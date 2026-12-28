@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { makeAgentHome, type AgentHome } from '../../../test/helpers/agent-config-home.js'
 import { legacyEnvAgentWriter, removeLegacyEnvBlocks, removeMarkedEnvBlock } from './legacy-env-block.js'
 
-const MARKER = '# Atomic Chat - OpenHands Config'
+const MARKER = '# EitnyChat - OpenHands Config'
 const BLOCK = `${MARKER}\nexport LLM_MODEL='openai/qwen'\nexport LLM_BASE_URL='http://127.0.0.1:1337/v1'\n${MARKER}`
 
 let home: AgentHome | undefined

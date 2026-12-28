@@ -131,7 +131,7 @@ const wire = (platform: NodeJS.Platform, provisioner?: EnvironmentProvisioner | 
 
 describe('which machines can carry a managed runtime', () => {
   it('names the container engine each platform drives: Docker on Linux, Docker in WSL on Windows, none elsewhere', () => {
-    // Windows (change `add-tensorrt-llm-windows`): Docker in Atomic Chat's own WSL distribution.
+    // Windows (change `add-tensorrt-llm-windows`): Docker in EitnyChat's own WSL distribution.
     expect(executorFor('linux')).toBe('linux-docker')
     expect(executorFor('win32')).toBe('wsl-docker')
     expect(executorFor('darwin')).toBeNull()

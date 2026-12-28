@@ -65,7 +65,7 @@ export async function attachToOwner(options: AttachOptions): Promise<AttachedOwn
   if (!options.launch) {
     throw new AtomicCoreError(
       'CORE_NOT_RUNNING',
-      'No Atomic Chat core is running for this data folder.',
+      'No EitnyChat core is running for this data folder.',
       options.layout.root
     )
   }
@@ -180,13 +180,13 @@ async function launchDaemon(options: AttachOptions): Promise<{ record: LockRecor
   child.stdout?.resume()
   const failed = new Promise<never>((_resolve, reject) => {
     child.once('error', (e) =>
-      reject(new AtomicCoreError('CORE_START_FAILED', 'Could not start the Atomic Chat core.', e.message))
+      reject(new AtomicCoreError('CORE_START_FAILED', 'Could not start the EitnyChat core.', e.message))
     )
     child.once('exit', (code, signal) =>
       reject(
         new AtomicCoreError(
           'CORE_START_FAILED',
-          'The Atomic Chat core exited before it was ready.',
+          'The EitnyChat core exited before it was ready.',
           `exit ${code ?? signal ?? '?'}${stderr ? `\n${stderr.trim()}` : ''}`
         )
       )

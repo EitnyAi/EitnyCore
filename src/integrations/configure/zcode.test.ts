@@ -170,7 +170,7 @@ describe('zcodePatchProviderConfig', () => {
         JSON.stringify(bad)
       ).toBe('IO_ERROR')
     expect(() => zcodePatchProviderConfig({ schemaVersion: 2 }, URL, 'm', undefined)).toThrow(
-      'uses schemaVersion 2, which this version of Atomic Chat does not know'
+      'uses schemaVersion 2, which this version of EitnyChat does not know'
     )
     expect(() => zcodePatchProviderConfig({}, URL, 'm', undefined)).toThrow('has no schemaVersion')
     expect(codeOf(() => zcodePatchProviderConfig(undefined, URL, '  ', undefined))).toBe('INVALID_ARGUMENT')

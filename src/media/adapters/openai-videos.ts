@@ -1,7 +1,7 @@
 /**
  * `openai-videos`: the shape of the OpenAI Videos API. OpenAI shut its own Videos API down on
  * 2026-09-24; the shape lives on at Eden AI (`https://api.edenai.run/v3`) and in OpenAI-compatible
- * servers, another Atomic Chat core among them (`http://host:1337/v1`, text to video only).
+ * servers, another EitnyChat core among them (`http://host:1337/v1`, text to video only).
  *
  * Every URL is the registered `ctx.baseUrl` joined with a fixed path:
  * - submit: `POST {base}/videos`. `create` sends JSON `{model, prompt, seconds, size, seed,

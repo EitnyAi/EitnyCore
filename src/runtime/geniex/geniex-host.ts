@@ -1,5 +1,5 @@
 /**
- * `@atomic-chat/core/geniex-host`: the one entry of the hidden `geniex-host` mode (change
+ * `@eitnyai/core/geniex-host`: the one entry of the hidden `geniex-host` mode (change
  * `add-geniex-runtime`, design D1). The core binaries and any program that embeds the core as a
  * library (`atc`) hand it the arguments after `geniex-host` before they parse their own commands,
  * because `geniexHostCommand` starts the host as `<this program> geniex-host …`.

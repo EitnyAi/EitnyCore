@@ -20,7 +20,7 @@ import { registerWriter } from './registry.js'
 
 /** Provider id we own inside `provider_config.json`; personal ids may be anything but `account:*`. */
 export const ZCODE_PROVIDER_ID = 'atomic-chat'
-const ZCODE_PROVIDER_NAME = 'Atomic Chat'
+const ZCODE_PROVIDER_NAME = 'EitnyChat'
 /** ZCode only admits a provider whose API key is non-blank; the local server ignores it when auth is off. */
 export const ZCODE_KEY_PLACEHOLDER = 'atomic'
 /** Output cap per turn; with the served window known, a quarter of it at most. */
@@ -89,7 +89,7 @@ function objectAt(parent: JsonObject, key: string, path: string): JsonObject {
 const isOurs = (rule: JsonValue) => isObject(rule) && rule['providerId'] === ZCODE_PROVIDER_ID
 
 /**
- * Apply Atomic Chat's provider, its model rule and the default selection to a parsed
+ * Apply EitnyChat's provider, its model rule and the default selection to a parsed
  * `provider_config.json` (`undefined` when the file does not exist yet). Only entries whose
  * `providerId` is ours are replaced; every other provider, rule and key is carried over untouched.
  * `contextLength`, the served window, becomes the model's `contextWindow` so ZCode compacts in
@@ -117,7 +117,7 @@ export function zcodePatchProviderConfig(
     )
   if (version !== 1)
     throw refuse(
-      `ZCode's provider_config.json uses schemaVersion ${version}, which this version of Atomic Chat does not know. Update Atomic Chat, or add the provider in ZCode's Model Settings.`
+      `ZCode's provider_config.json uses schemaVersion ${version}, which this version of EitnyChat does not know. Update EitnyChat, or add the provider in ZCode's Model Settings.`
     )
   const config = objectAt(root, 'config', 'config')
 

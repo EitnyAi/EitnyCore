@@ -45,17 +45,17 @@ describe('dataDir / configDir', () => {
 })
 
 describe('resolveConfigFilePath', () => {
-  it('prefers the legacy Atomic-Chat dir when it exists, else chat.atomic.app', () => {
-    const legacy = '/home/u/Library/Application Support/Atomic-Chat'
+  it('prefers the legacy Eitny-Chat dir when it exists, else chat.eitny.app', () => {
+    const legacy = '/home/u/Library/Application Support/Eitny-Chat'
     expect(resolveConfigFilePath(env('darwin', { existing: [legacy] }))).toBe(`${legacy}/settings.json`)
     expect(resolveConfigFilePath(env('darwin'))).toBe(
-      '/home/u/Library/Application Support/chat.atomic.app/settings.json'
+      '/home/u/Library/Application Support/chat.eitny.app/settings.json'
     )
   })
   it('looks for the legacy dir under ~/.config on Linux', () => {
-    const legacy = '/home/u/.config/Atomic-Chat'
+    const legacy = '/home/u/.config/Eitny-Chat'
     expect(resolveConfigFilePath(env('linux', { existing: [legacy] }))).toBe(`${legacy}/settings.json`)
-    expect(resolveConfigFilePath(env('linux'))).toBe('/home/u/.local/share/chat.atomic.app/settings.json')
+    expect(resolveConfigFilePath(env('linux'))).toBe('/home/u/.local/share/chat.eitny.app/settings.json')
   })
 })
 
@@ -69,8 +69,8 @@ describe('defaultDataFolder / resolveDataFolder', () => {
     }
   })
   it('normalizes Windows case and separators even for a future app folder', () => {
-    const e = env('win32', { env: { ATOMIC_CORE_DATA_FOLDER: 'C:\\Users\\u\\Atomic Chat\\data' } })
-    expect(() => assertCliDataFolder('c:/users/U/ATOMIC CHAT/./data', e)).toThrow(/application data folder/)
+    const e = env('win32', { env: { ATOMIC_CORE_DATA_FOLDER: 'C:\\Users\\u\\EitnyChat\\data' } })
+    expect(() => assertCliDataFolder('c:/users/U/EITNYCHAT/./data', e)).toThrow(/application data folder/)
   })
   it('rejects the configured app folder even when the CLI has another environment override', () => {
     for (const platform of ['darwin', 'linux', 'win32'] as const) {
@@ -101,24 +101,24 @@ describe('defaultDataFolder / resolveDataFolder', () => {
       await rm(root, { recursive: true, force: true })
     }
   })
-  it('builds <data_dir>/<APP_NAME|Atomic Chat>/data and strips a trailing .ai.app', () => {
-    expect(defaultDataFolder(env('darwin'))).toBe('/home/u/Library/Application Support/Atomic Chat/data')
+  it('builds <data_dir>/<APP_NAME|EitnyChat>/data and strips a trailing .ai.app', () => {
+    expect(defaultDataFolder(env('darwin'))).toBe('/home/u/Library/Application Support/EitnyChat/data')
     expect(defaultDataFolder(env('linux', { env: { APP_NAME: 'Jan' } }))).toBe(
       '/home/u/.local/share/Jan/data'
     )
   })
   it('env override wins, then settings.json, then the default', () => {
     expect(resolveDataFolder(env('darwin', { env: { ATOMIC_CORE_DATA_FOLDER: '/custom' } }))).toBe('/custom')
-    const cfg = '/home/u/Library/Application Support/chat.atomic.app/settings.json'
+    const cfg = '/home/u/Library/Application Support/chat.eitny.app/settings.json'
     expect(
       resolveDataFolder(
         env('darwin', { files: { [cfg]: '{"data_folder":"/moved","autostart_preference":"enabled"}' } })
       )
     ).toBe('/moved')
     expect(resolveDataFolder(env('darwin', { files: { [cfg]: 'not json' } }))).toBe(
-      '/home/u/Library/Application Support/Atomic Chat/data'
+      '/home/u/Library/Application Support/EitnyChat/data'
     )
-    expect(resolveDataFolder(env('darwin'))).toBe('/home/u/Library/Application Support/Atomic Chat/data')
+    expect(resolveDataFolder(env('darwin'))).toBe('/home/u/Library/Application Support/EitnyChat/data')
   })
   it('parseAppConfiguration defaults autostart to unmanaged and rejects a missing data_folder', () => {
     expect(parseAppConfiguration('{"data_folder":"/d"}')).toEqual({

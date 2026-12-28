@@ -4,7 +4,7 @@
  * outside it changes.
  *
  * Earlier releases saved the same variables for the whole user instead — a marked block in the shell
- * rc file, or `setx` on Windows — which pointed every OpenAI SDK tool on the machine at Atomic Chat
+ * rc file, or `setx` on Windows — which pointed every OpenAI SDK tool on the machine at EitnyChat
  * (`OPENAI_API_KEY`, `OPENAI_HOST`). Configuring takes exactly that out again, and nothing a user
  * wrote. Port of `goose_config.rs` in the app.
  */
@@ -14,7 +14,7 @@ import type { ConfigureInput, ConfigureWriter } from './registry.js'
 import { registerWriter } from './registry.js'
 
 /** The line that opened and closed the block earlier releases wrote. */
-export const LEGACY_SHELL_MARKER = '# Atomic Chat - Goose Config'
+export const LEGACY_SHELL_MARKER = '# EitnyChat - Goose Config'
 /** The variables that block (or `setx`) held. */
 const LEGACY_VARS = ['GOOSE_PROVIDER', 'GOOSE_MODEL', 'OPENAI_HOST', 'OPENAI_BASE_PATH', 'OPENAI_API_KEY']
 const LEGACY_BASE_PATH = 'v1/chat/completions'
@@ -140,7 +140,7 @@ export const configureGoose: ConfigureWriter = async (input) => {
   if (result.code !== 0) {
     throw new AtomicCoreError(
       'IO_ERROR',
-      `Could not remove the Goose variables an earlier Atomic Chat set: ${result.stderr.trim()}`
+      `Could not remove the Goose variables an earlier EitnyChat set: ${result.stderr.trim()}`
     )
   }
 }

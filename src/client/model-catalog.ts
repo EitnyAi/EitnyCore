@@ -5,7 +5,7 @@ import {
   parseFastFlowLmDefinition,
   projectFastFlowLmCollection,
 } from './fastflowlm-catalog.js'
-/** Browser-safe contract for the single editable Atomic Chat model catalog. */
+/** Browser-safe contract for the single editable EitnyChat model catalog. */
 export type AtomicCatalogRecord = Record<string, unknown>
 export interface AtomicCatalogEntry {
   kind: string
@@ -58,7 +58,7 @@ export function parseAtomicModelCatalog(
     !record(value.models) ||
     !record(value.collections)
   )
-    throw new Error('Invalid Atomic Chat model catalog')
+    throw new Error('Invalid EitnyChat model catalog')
   const sources = (v: unknown): void => {
     if (Array.isArray(v)) return v.forEach(sources)
     if (!record(v)) return

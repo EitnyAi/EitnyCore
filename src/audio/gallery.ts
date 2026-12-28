@@ -159,7 +159,7 @@ export class AudioGallery {
     if (exists) {
       if (!ours) {
         this.log('warn', `refusing to delete foreign clip ${id}`)
-        throw audioError('INVALID_REQUEST', 'That file is not an Atomic Chat clip.', id)
+        throw audioError('INVALID_REQUEST', 'That file is not an EitnyChat clip.', id)
       }
       await rm(path).catch((error: unknown) => {
         throw audioIoError('Could not delete the clip.', error)

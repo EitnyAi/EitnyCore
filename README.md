@@ -1,6 +1,11 @@
-# atomic-chat-core
+<img src="assets/logo.svg" alt="Eitny Core logo" width="112">
 
-TypeScript inference core of [Atomic Chat](https://github.com/AtomicBot-ai/Atomic-Chat): local Atomic Engine / llama.cpp /
+# Eitny Core
+
+> A fork of [atomic-chat-core](https://github.com/AtomicBot-ai/atomic-chat-core), renamed and adapted for Eitny. The authors' copyright and licence stay as they are;
+> the atomic-chat-core team does not support this version. Error reports are off unless you give a Sentry address of your own. The command keeps the name `atomic-chat-core`, because apps built on the original start it under that name.
+
+TypeScript inference core of [EitnyChat](https://github.com/EitnyAi/EitnyChat): local Eitny Engine / llama.cpp /
 MLX / Apple Foundation Models runtime, backend and model management, cloud providers, model router and the
 OpenAI-compatible server on `http://localhost:1337/v1`.
 
@@ -25,7 +30,7 @@ atomic-chat-core shutdown
 `serve` attaches to the one persistent owner for the selected data folder. The command can exit
 without unloading the model; `shutdown` explicitly stops that owner and its sessions.
 
-## DeepSeek V4.1 Flash 1214 with Atomic Engine
+## DeepSeek V4.1 Flash 1214 with Eitny Engine
 
 On Windows or Linux x86-64 with NVIDIA, use a CUDA 13 archive containing
 both `strata-poly` and `maya-ds4`. Core selects Maya for a supported DeepSeek

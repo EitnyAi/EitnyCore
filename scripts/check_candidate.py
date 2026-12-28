@@ -94,7 +94,7 @@ def check_versions(files, base):
     if base:
         floor = max(floor, version(json.loads(base["package.json"])["version"]))
     pin = package["version"]
-    if package["name"] != "@atomic-chat/core" or version(pin) < floor:
+    if package["name"] != "@eitnyai/core" or version(pin) < floor:
         yield "package.json", "unexpected package or Core version rollback"
     if f"export const CORE_VERSION = '{pin}'" not in files["src/version.ts"].decode("utf-8"):
         yield "src/version.ts", "binary and package versions differ"

@@ -946,11 +946,11 @@
               "ImageGenerationAtomicDto": {
                 "properties": {
                   "job_id": {
-                    "description": "Atomic Chat diffusion job id.",
+                    "description": "EitnyChat diffusion job id.",
                     "type": "string"
                   },
                   "paths": {
-                    "description": "Local paths of the images saved to the Atomic Chat gallery.",
+                    "description": "Local paths of the images saved to the EitnyChat gallery.",
                     "items": {
                       "type": "string"
                     },
@@ -1347,11 +1347,11 @@
               "VideoAtomicDto": {
                 "properties": {
                   "job_id": {
-                    "description": "Atomic Chat diffusion job id; the same as the video id.",
+                    "description": "EitnyChat diffusion job id; the same as the video id.",
                     "type": "string"
                   },
                   "path": {
-                    "description": "Local path of the clip saved to the Atomic Chat gallery (WebM, or MP4 from a provider), once completed.",
+                    "description": "Local path of the clip saved to the EitnyChat gallery (WebM, or MP4 from a provider), once completed.",
                     "nullable": true,
                     "type": "string"
                   },
@@ -1521,8 +1521,8 @@
             }
           },
           "info": {
-            "description": "Atomic Chat API server provides a REST API interface for seamless interaction with large language models (LLMs) for third party apps. Compatible with the OpenAI API spec, it enables straightforward API access of models available in Atomic Chat.",
-            "title": "Atomic Chat API Server Endpoints",
+            "description": "EitnyChat API server provides a REST API interface for seamless interaction with large language models (LLMs) for third party apps. Compatible with the OpenAI API spec, it enables straightforward API access of models available in EitnyChat.",
+            "title": "EitnyChat API Server Endpoints",
             "version": "1.0"
           },
           "openapi": "3.0.0",
@@ -1600,7 +1600,7 @@
                         }
                       }
                     },
-                    "description": "Edited images encoded as base64, with Atomic Chat job and gallery metadata"
+                    "description": "Edited images encoded as base64, with EitnyChat job and gallery metadata"
                   },
                   "400": {
                     "$ref": "#/components/responses/ImageApiError"
@@ -1641,7 +1641,7 @@
             },
             "/images/generations": {
               "post": {
-                "description": "Generates images with the image model already loaded in Atomic Chat, or — when `model` names an image model enabled for a cloud or self-hosted provider on the Cloud page — with that provider through Atomic Chat. The Local API Server must be running. Images are returned as base64 and are also saved to the local gallery; URL responses and automatic model loading are not supported. A provider's image may be JPEG or WebP when it makes them.",
+                "description": "Generates images with the image model already loaded in EitnyChat, or — when `model` names an image model enabled for a cloud or self-hosted provider on the Cloud page — with that provider through EitnyChat. The Local API Server must be running. Images are returned as base64 and are also saved to the local gallery; URL responses and automatic model loading are not supported. A provider's image may be JPEG or WebP when it makes them.",
                 "operationId": "createImageGeneration",
                 "requestBody": {
                   "content": {
@@ -1668,7 +1668,7 @@
                         }
                       }
                     },
-                    "description": "Generated PNG images encoded as base64, with Atomic Chat job and gallery metadata"
+                    "description": "Generated PNG images encoded as base64, with EitnyChat job and gallery metadata"
                   },
                   "400": {
                     "$ref": "#/components/responses/ImageApiError"
@@ -1823,7 +1823,7 @@
                 ]
               },
               "post": {
-                "description": "Starts a video job and returns the queued video object at once: with the video model already loaded in Atomic Chat, or — when `model` names a video model enabled for a cloud or self-hosted provider on the Cloud page — with that provider through Atomic Chat. The Local API Server must be running; poll GET /videos/{video_id} until the status is completed, then fetch the clip from /videos/{video_id}/content (WebM from a local model, MP4 from a provider). Clips are also saved to the local gallery. Image-to-video (`input_reference`) is served by providers' models only; automatic model loading is not supported.",
+                "description": "Starts a video job and returns the queued video object at once: with the video model already loaded in EitnyChat, or — when `model` names a video model enabled for a cloud or self-hosted provider on the Cloud page — with that provider through EitnyChat. The Local API Server must be running; poll GET /videos/{video_id} until the status is completed, then fetch the clip from /videos/{video_id}/content (WebM from a local model, MP4 from a provider). Clips are also saved to the local gallery. Image-to-video (`input_reference`) is served by providers' models only; automatic model loading is not supported.",
                 "operationId": "createVideo",
                 "requestBody": {
                   "content": {
@@ -2032,7 +2032,7 @@
           ],
           "servers": [
             {
-              "description": "Atomic Chat API server",
+              "description": "EitnyChat API server",
               "url": "http://127.0.0.1:<proxy_port>/v1"
             }
           ],
@@ -2046,11 +2046,11 @@
               "name": "Inference"
             },
             {
-              "description": "OpenAI-compatible local image generation using the image model already loaded in Atomic Chat",
+              "description": "OpenAI-compatible local image generation using the image model already loaded in EitnyChat",
               "name": "Images"
             },
             {
-              "description": "OpenAI Videos-shaped local video generation using the video model already loaded in Atomic Chat",
+              "description": "OpenAI Videos-shaped local video generation using the video model already loaded in EitnyChat",
               "name": "Videos"
             }
           ]

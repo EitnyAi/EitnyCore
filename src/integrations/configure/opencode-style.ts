@@ -26,10 +26,10 @@ import type { ConfigureInput } from './registry.js'
 
 export const PROVIDER_ID = 'atomic'
 /** The display name of our provider entry, which is also how an entry is recognised as ours. */
-export const PROVIDER_NAME = 'Atomic Chat'
+export const PROVIDER_NAME = 'EitnyChat'
 const BACKUP_SUFFIX = '.atomic-chat-backup.json'
 const BACKUP_ABOUT =
-  'Atomic Chat keeps the settings its connection replaced here and puts them back on Disconnect.'
+  'EitnyChat keeps the settings its connection replaced here and puts them back on Disconnect.'
 /** The longest reply an agent asks for: a quarter of the window, at most this. */
 const OUTPUT_CAP = 8192
 

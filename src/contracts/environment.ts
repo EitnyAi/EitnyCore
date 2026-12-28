@@ -268,7 +268,7 @@ export interface EnvironmentOperationSummary {
 }
 
 /**
- * Atomic Chat's own WSL distribution as a client shows it: its registered `name`, the Windows
+ * EitnyChat's own WSL distribution as a client shows it: its registered `name`, the Windows
  * directory that holds its `ext4.vhdx` (`path`, under the user's `%LOCALAPPDATA%`), and how many
  * bytes that disk image takes on the Windows volume (`size_bytes`). The image grows and never shrinks
  * by itself, so this is the space removing the environment gives back. Null when it could not be
@@ -479,9 +479,9 @@ export interface ManagedPlanWarning {
  *   `127.0.0.1`: WSL's localhost forwarding is off or broken (`.wslconfig`);
  * - `wsl-stopped` — the distribution or the WSL VM stopped under a running session;
  * - `wsl-version` — the installed WSL is older than the manifest's `minimum_wsl_version`;
- * - `wsl1-distribution` — Atomic Chat's own distribution is registered as WSL 1;
+ * - `wsl1-distribution` — EitnyChat's own distribution is registered as WSL 1;
  * - `virtualization-disabled` — virtualization is off in the firmware;
- * - `foreign-distribution` — a distribution with Atomic Chat's name exists that it did not import.
+ * - `foreign-distribution` — a distribution with EitnyChat's name exists that it did not import.
  */
 export const WSL_REASONS = [
   'wsl-localhost-forwarding',
@@ -552,7 +552,7 @@ export interface RequirementPlan {
    *
    * On Windows (change `add-tensorrt-llm-windows`, ruling core 2.1) the same two fields keep their
    * meaning — "the path the core measured, and what it found there" — over the one disk that
-   * matters: the Windows directory of Atomic Chat's own distribution (`%LOCALAPPDATA%\AtomicChat\wsl\<name>`,
+   * matters: the Windows directory of EitnyChat's own distribution (`%LOCALAPPDATA%\AtomicChat\wsl\<name>`,
    * where its `ext4.vhdx` lives or will be imported to). `free_disk_bytes` is then the free space on
    * that directory's volume, and once the distribution exists the smaller of that and the free space
    * at `DockerRootDir` inside the guest: the image lands in the guest's disk, which can grow only as
@@ -698,7 +698,7 @@ export interface LinuxEnvironmentManifest {
 }
 
 /**
- * The guest root filesystem Windows core imports as Atomic Chat's own WSL distribution: an HTTPS
+ * The guest root filesystem Windows core imports as EitnyChat's own WSL distribution: an HTTPS
  * `url`, the file's lowercase-hex `sha256` (checked before the file is used for anything) and what
  * the guest is, in a Linux manifest's terms.
  */

@@ -8,7 +8,7 @@ afterEach(async () => {
 })
 
 // Goose no longer persists anything; OpenHands still goes through this machinery.
-const OPENHANDS = { agentId: 'openhands', marker: '# Atomic Chat - OpenHands Config', prefix: 'LLM_' }
+const OPENHANDS = { agentId: 'openhands', marker: '# EitnyChat - OpenHands Config', prefix: 'LLM_' }
 
 describe('the env-var agents', () => {
   it('picks the rc file from $SHELL and the platform', async () => {

@@ -2,12 +2,11 @@ import { parseDsn } from './dsn.js'
 import type { ParsedDsn } from './dsn.js'
 
 /**
- * The core's own Sentry project (`atomic-chat/atomic-chat-core`). A DSN is a public ingest key —
- * every shipped binary carries it — so it lives in the source: the core reports by itself however it
- * is run, as the app's daemon, as the CLI, or as a library inside another program.
+ * This version has no Sentry project of its own, so nothing is reported unless a DSN is given: by the
+ * build (`ATOMIC_CORE_SENTRY_DSN` in the release job) or in the environment. The original project's
+ * key was taken out on purpose: its owners must not receive errors from this fork.
  */
-export const CORE_SENTRY_DSN =
-  'https://8a1c01c8fc1288ec3e008c639cb00488@o4511535281012736.ingest.us.sentry.io/4512125097476096'
+export const CORE_SENTRY_DSN: string | undefined = undefined
 
 // Replaced by `bun build --define` in the release build (scripts/build-binaries.mjs). Everywhere else
 // — tsc output, vitest, local binaries — they are not defined and `typeof` answers 'undefined'
@@ -48,7 +47,7 @@ export function isTestRun(env: NodeJS.ProcessEnv): boolean {
 
 /**
  * Where error reports go, or null when they go nowhere. An explicit DSN (environment, then the
- * build) wins; otherwise the core's own project, except under a test runner. Release builds say
+ * build) wins; otherwise {@link CORE_SENTRY_DSN}, except under a test runner. Release builds say
  * `production`, everything else `source`, so a library user's or a developer's build never mixes
  * with shipped binaries. The `development` environment turns reporting off, as it does in the app.
  */

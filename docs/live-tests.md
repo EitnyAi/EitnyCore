@@ -336,7 +336,7 @@ FP8 on Ada and Hopper, BF16 on Ampere. This follows the `note` of each curated e
 - **Passwordless sudo** (`sudo -n true`), which the test uses to inspect the engine container as root.
 - **Driver** at or above the descriptor's `minimum_driver_version`, and a core binary built from the commit
   under test (see [Build and copy](#build-and-copy)).
-- **Nothing else on the cards.** Quit the Atomic Chat app, stop other CUDA work, and close desktop sessions
+- **Nothing else on the cards.** Quit the EitnyChat app, stop other CUDA work, and close desktop sessions
   on the cards if you can. The core never stops another scope's sessions, and they would skew the memory
   check and the VRAM baseline.
 - **Port 1337 free**, or set `ATOMIC_LIVE_PUBLIC_PORT`.
@@ -471,7 +471,7 @@ Each card's `model` and `scenarios` in `summary.json` are the input for `curated
 
 ## Windows acceptance (change `add-tensorrt-llm-windows`)
 
-TensorRT-LLM on Windows runs in Atomic Chat's own WSL2 distribution (ADR
+TensorRT-LLM on Windows runs in EitnyChat's own WSL2 distribution (ADR
 2026-10-01-tensorrt-llm-on-windows-runs-in-atomic-chats-own-wsl-distribution). Unit tests and the
 compiled core's e2e (`test/e2e/managed-windows.test.ts`, a fake `wsl.exe`) prove the core's logic; they
 prove nothing about real WSL, GPU passthrough or TensorRT-LLM on WSL, which NVIDIA does not officially
@@ -674,7 +674,7 @@ OpenCL archives are listed under `unverified_assets`. When the candidate is the 
 Upstream [removed the Intel Mac release job](https://github.com/ggml-org/llama.cpp/pull/34402)
 in `e43fe3ba5c`. New candidates such as `b13360` no longer need a `macos-x64` archive. The runtime
 can still select an older Intel build if the release catalog lists an eligible x64 archive. Upstream
-published one for `b13171`, but Atomic Chat's mirror omits Intel Mac builds, so its catalog offers
+published one for `b13171`, but EitnyChat's mirror omits Intel Mac builds, so its catalog offers
 no upstream download for Intel Macs.
 
 ### On this machine

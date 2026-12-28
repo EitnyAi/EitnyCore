@@ -21,7 +21,7 @@ describe('withRunRoutes', () => {
     withRunRoutes(spec)
     const doc = spec as unknown as Spec
 
-    expect(doc.info.title).toBe('Atomic Chat API Server Endpoints')
+    expect(doc.info.title).toBe('EitnyChat API Server Endpoints')
     const events = doc.paths['/atomic/runs/{run_id}/events']?.['post']
     expect(events?.operationId).toBe('resumeChatCompletionRun')
     expect(events?.parameters.map((p: { name: string }) => p.name)).toEqual([
@@ -89,7 +89,7 @@ describe('withRunRoutes', () => {
   it('is what the listener serves at /openapi.json', async () => {
     const server = await startPublic({})
     const doc = (await (await fetch(`http://127.0.0.1:${server.port}/openapi.json`)).json()) as Spec
-    expect(doc.info.title).toBe('Atomic Chat API Server Endpoints')
+    expect(doc.info.title).toBe('EitnyChat API Server Endpoints')
     expect(doc.paths['/atomic/runs/{run_id}/events']?.['post']?.operationId).toBe('resumeChatCompletionRun')
     expect(doc.paths['/atomic/runs/{run_id}/cancel']?.['post']?.operationId).toBe('cancelChatCompletionRun')
   })

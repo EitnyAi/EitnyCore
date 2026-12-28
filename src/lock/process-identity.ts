@@ -140,7 +140,7 @@ export async function processStartEpoch(pid: number, deps: IdentityDeps = {}): P
       const ticks = Number(tail[19])
       const boot = Number(/^btime\s+(\d+)$/m.exec(procStat)?.[1])
       if (!Number.isFinite(ticks) || !Number.isFinite(boot)) return undefined
-      // Linux USER_HZ is 100 on the desktop targets Atomic Chat supports.
+      // Linux USER_HZ is 100 on the desktop targets EitnyChat supports.
       return `epoch:${Math.floor(boot + ticks / 100)}`
     }
     if (platform === 'darwin') {

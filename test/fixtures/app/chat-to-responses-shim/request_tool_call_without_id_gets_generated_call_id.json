@@ -19,7 +19,7 @@
           "type": "function_call"
         }
       ],
-      "instructions": "Answer the user directly in Atomic Chat. Keep replies focused and flag uncertainty. You can call the tools listed for this turn and no others. If none are available, reply in text.",
+      "instructions": "Answer the user directly in EitnyChat. Keep replies focused and flag uncertainty. You can call the tools listed for this turn and no others. If none are available, reply in text.",
       "parallel_tool_calls": true,
       "prompt_cache_key": "session-fixture",
       "store": false,

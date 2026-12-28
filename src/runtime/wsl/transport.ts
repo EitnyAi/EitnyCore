@@ -1,6 +1,6 @@
 /**
  * Running things inside WSL from Windows (change `add-tensorrt-llm-windows`, task 2.2, design D1):
- * the one place `wsl.exe` is spawned. Everything the core does in Atomic Chat's own distribution —
+ * the one place `wsl.exe` is spawned. Everything the core does in EitnyChat's own distribution —
  * probing the guest, running the install recipe, every docker call, the Engine API pull — goes
  * through `exec`; `wsl.exe`'s own commands (`--list`, `--import`, `--unregister`, …) through
  * `command`; keeping the distribution running through `hold`.

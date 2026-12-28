@@ -4,7 +4,7 @@ import { createPolicyFetch } from '../downloads/index.js'
 import type { ProxyPolicy } from '../downloads/index.js'
 
 export const PROBE_PATH = '/openapi.json'
-export const PROBE_MARKER = 'Atomic Chat API Server Endpoints'
+export const PROBE_MARKER = 'EitnyChat API Server Endpoints'
 export const PROBE_BODY_CAP = 256 * 1024
 
 export interface ProbeTimings {

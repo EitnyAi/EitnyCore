@@ -98,7 +98,7 @@ describe.skipIf(!existsSync(BIN) || process.platform === 'win32')('the images fa
       error: {
         type: 'server_error',
         code: 'model_not_loaded',
-        message: 'No image model loaded. Load an image model in Atomic Chat first.',
+        message: 'No image model loaded. Load an image model in EitnyChat first.',
       },
     })
     const broken = await generations(port, '{"prompt": ')

@@ -37,7 +37,7 @@ export function driverSetup(
     title: 'Set up the Linux NPU driver',
     steps: [
       'Run these commands on the Linux server, not on the computer displaying this page.',
-      'Atomic Server installs FastFlowLM with its XRT libraries. System driver and firmware setup is separate.',
+      'Eitny Server installs FastFlowLM with its XRT libraries. System driver and firmware setup is separate.',
     ],
     commands: ['uname -r', 'modinfo amdxdna'],
     links: [{ label: 'Linux NPU setup guide', url: linuxGuide }],
@@ -80,7 +80,7 @@ export function driverSetup(
     )
   }
   setup.steps.push(
-    'After driver or firmware changes, restart the server machine when required, then check the NPU again. Atomic Server handles a low memlock limit separately.'
+    'After driver or firmware changes, restart the server machine when required, then check the NPU again. Eitny Server handles a low memlock limit separately.'
   )
   return setup
 }

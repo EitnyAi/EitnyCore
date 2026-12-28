@@ -343,7 +343,7 @@ describe('wireManagedEnvironment on a real Windows (no test hook)', () => {
   })
 })
 
-describe('wireManagedEnvironment on Windows: once Atomic Chat’s distribution is recorded', () => {
+describe('wireManagedEnvironment on Windows: once EitnyChat’s distribution is recorded', () => {
   it('wires the one executor through its guest, with the owner’s fetch and warnings', async () => {
     const machine = join(dir, 'windows-imported')
     await mkdir(join(machine, 'wsl'), { recursive: true })

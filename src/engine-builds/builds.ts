@@ -167,7 +167,7 @@ export async function removeOwnedBuild(
   if (!(await isFile(join(dir, OWNER_MARKER))))
     throw new AtomicCoreError(
       'INVALID_REQUEST',
-      'Refusing to delete a build Atomic Chat did not install.',
+      'Refusing to delete a build EitnyChat did not install.',
       `${dir} has no ${OWNER_MARKER} marker`
     )
   await rm(dir, { recursive: true, force: true }).catch((error: unknown) => {

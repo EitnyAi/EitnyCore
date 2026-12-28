@@ -142,7 +142,7 @@ export function guestStoreMigrationFs(transport: WslDistributionTransport): Stor
       if (answer.code !== 0) {
         throw new AtomicCoreError(
           'IO_ERROR',
-          'A model could not be moved into the model store in the Atomic Chat distribution.',
+          'A model could not be moved into the model store in the EitnyChat distribution.',
           answer.stderr.trim()
         )
       }

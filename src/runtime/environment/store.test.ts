@@ -310,7 +310,7 @@ describe('two cores on one environment', () => {
     await fs.openExclusive(`${PATHS.lockFile}.takeover`) // a fresh mutex: another waiter deciding now
 
     const s = store(fs, { lockAttempts: 3 })
-    await expect(s.createOrGet('env-1', begin(), DIGEST_A)).rejects.toThrow(/another atomic chat process/i)
+    await expect(s.createOrGet('env-1', begin(), DIGEST_A)).rejects.toThrow(/another eitnychat process/i)
     // Backed off, not broke in: the still-fresh mutex, and the main lock it is deciding about, are
     // exactly as the other waiter left them — not stepped on by an impatient contender that gave up
     // waiting and just took them anyway.
@@ -439,7 +439,7 @@ describe('two cores on one environment', () => {
     await fs.openExclusive(PATHS.lockFile)
     // Fresh lock: the holder is alive, so waiting is the only correct answer.
     const s = store(fs)
-    await expect(s.createOrGet('env-1', begin(), DIGEST_A)).rejects.toThrow(/another atomic chat process/i)
+    await expect(s.createOrGet('env-1', begin(), DIGEST_A)).rejects.toThrow(/another eitnychat process/i)
     expect(await s.listRecoverable()).toHaveLength(0)
   })
 

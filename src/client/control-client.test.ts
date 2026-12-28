@@ -1242,7 +1242,7 @@ it('encodes Splash preparation and maintenance IDs and sends the complete replac
   ])
 })
 
-it('allows long Atomic Engine file checks without changing the model load body', async () => {
+it('allows long Eitny Engine file checks without changing the model load body', async () => {
   const calls: RequestInit[] = []
   const control = new CoreClient({
     baseUrl: 'http://127.0.0.1:1234',

@@ -356,10 +356,7 @@ export class LlamacppRuntime implements LocalRuntime {
             )
               return undefined
             if (doc.rtx_spark_recipe !== candidate.recipe || !this.options.installSparkBackend)
-              throw new AtomicCoreError(
-                'INVALID_ARGUMENT',
-                'Unsupported RTX Spark recipe. Update Atomic Chat.'
-              )
+              throw new AtomicCoreError('INVALID_ARGUMENT', 'Unsupported RTX Spark recipe. Update EitnyChat.')
             throwIfLoadCancelled(opts.signal)
             return { profile: candidate, version: await this.options.installSparkBackend(SPARK_BACKEND) }
           })(),

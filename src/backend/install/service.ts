@@ -958,7 +958,7 @@ export class BackendService {
     if (!sources) {
       throw new AtomicCoreError(
         'BACKEND_TAG_UNRESOLVED',
-        `PrismML ${version}/${backend} is not in the Atomic Chat manifest`
+        `PrismML ${version}/${backend} is not in the EitnyChat manifest`
       )
     }
     const proxy = options.proxy ? { proxy: options.proxy } : {}

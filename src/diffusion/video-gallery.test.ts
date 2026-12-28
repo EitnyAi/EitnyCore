@@ -210,7 +210,7 @@ describe('listing, flags, deleting and exporting', () => {
     expect((await refusal(gallery.setFlags(dir, jobId(6), { pinned: true }))).code).toBe('JOB_NOT_FOUND')
     expect((await refusal(gallery.setFlags(dir, jobId(7), { pinned: true }))).toJSON()).toEqual({
       code: 'JOB_NOT_FOUND',
-      message: 'That video is not an Atomic Chat gallery video.',
+      message: 'That video is not an EitnyChat gallery video.',
     })
   })
 

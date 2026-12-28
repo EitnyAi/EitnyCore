@@ -21,7 +21,7 @@ class CandidateTest(unittest.TestCase):
             b"const guidance: Record<string, unknown> =" + b"{txt_cfg: request.cfgScale}",
             b"if (policy === 'group')" + b" return ['--offload-to-cpu']",
             b"for (const flag of ['--lora-model-dir'," + b"'--hires-upscalers-dir'])",
-            b"You are operating inside " + b"Atomic Chat. Follow the user",
+            b"You are operating inside " + b"EitnyChat. Follow the user",
             b"for(const flag of flags){if(skip){" + b"skip=false; continue}}",
         ]:
             with self.subTest(body=body):
@@ -71,7 +71,7 @@ class CandidateTest(unittest.TestCase):
     def test_versions(self):
         def fixture(pin):
             return {
-                "package.json": json.dumps({"name": "@atomic-chat/core", "version": pin}).encode(),
+                "package.json": json.dumps({"name": "@eitnyai/core", "version": pin}).encode(),
                 "src/version.ts": f"export const CORE_VERSION = '{pin}'".encode(),
             }
 

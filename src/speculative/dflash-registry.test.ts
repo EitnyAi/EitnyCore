@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { checkDflashSupport, listDflashDrafts, resolveDflashDraft } from './dflash-registry.js'
 
 describe('DFlash registry', () => {
-  it('defaults to Atomic Chat Q8_0 across target quantizations', () => {
+  it('defaults to EitnyChat Q8_0 across target quantizations', () => {
     const draft = resolveDflashDraft('unsloth/Qwen3_5-9B-GGUF-Qwen3_5-9B-IQ4_XS')
 
     expect(draft?.repo).toBe('AtomicChat/Qwen3.5-9B-DFlash-GGUF')
@@ -44,7 +44,7 @@ describe('DFlash registry', () => {
     expect(checkDflashSupport('Qwen3-Coder-Next-GGUF')).toBe(true)
   })
 
-  it('uses Atomic Chat Q8_0 drafts when published', () => {
+  it('uses EitnyChat Q8_0 drafts when published', () => {
     const expectedRepos = new Map([
       ['Qwen3-4B-Instruct', 'AtomicChat/Qwen3-4B-DFlash-GGUF'],
       ['Qwen3-8B-Instruct', 'AtomicChat/Qwen3-8B-DFlash-GGUF'],

@@ -211,7 +211,7 @@ export function modelNotFoundJson(modelId: string): string {
 export function selectedProviderUnavailableJson(modelId: string, provider: string): string {
   return structuredErrorJson(
     `No running session found for model '${modelId}' in any local engine. It is selected to be served ` +
-      `by ${provider} in Atomic Chat, so it is not sent to a remote provider. Load the model, or select ` +
+      `by ${provider} in EitnyChat, so it is not sent to a remote provider. Load the model, or select ` +
       'another provider for it on the Local API Server page.',
     'server_error',
     'selected_provider_unavailable',

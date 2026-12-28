@@ -120,7 +120,7 @@ export const CPU_INSTRUCTION_UNSUPPORTED_MESSAGE =
   'The model engine stopped on a processor instruction this computer does not have. Switch to another backend, such as the CPU build, which picks the instructions this processor supports.'
 
 export const ARGUMENT_REJECTED_MESSAGE =
-  'This llama.cpp backend does not accept one of the arguments it was started with. If you added custom arguments to this model, remove them; otherwise switch to another backend version or update Atomic Chat.'
+  'This llama.cpp backend does not accept one of the arguments it was started with. If you added custom arguments to this model, remove them; otherwise switch to another backend version or update EitnyChat.'
 
 export const TENSOR_SPLIT_FAILED_MESSAGE =
   "This model can't run with llama.cpp's experimental tensor split (-sm tensor). Remove -sm tensor or --split-mode tensor from Additional llama-server Arguments. Extra arguments override the GPU split setting."

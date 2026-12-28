@@ -3,7 +3,7 @@
  *
  * Port of `configure_zed` in `src-tauri/src/core/system/commands.rs`. Zed keeps custom endpoints
  * under `language_models.openai_compatible.<provider name>`, and the provider name doubles as the
- * id the agent's default-model selector refers to, hence the space in `"Atomic Chat"`.
+ * id the agent's default-model selector refers to, hence the space in `"EitnyChat"`.
  *
  * Three things are deliberate:
  *  - The API key is never persisted. Zed reads it from its keychain or from `ATOMIC_CHAT_API_KEY`,
@@ -24,7 +24,7 @@ import type { ConfigureInput } from './registry.js'
 import { registerWriter } from './registry.js'
 
 /** Map key under `openai_compatible`, and the provider id `agent.default_model` names. */
-const ZED_PROVIDER_ID = 'Atomic Chat'
+const ZED_PROVIDER_ID = 'EitnyChat'
 /** Zed requires a `max_tokens` per model; with the served window unknown, what it always got. */
 const ZED_FALLBACK_CONTEXT = 32_768
 const ZED_MAX_OUTPUT_TOKENS = 8_192

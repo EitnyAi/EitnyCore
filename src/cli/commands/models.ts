@@ -28,7 +28,7 @@ export async function modelsCommand(argv: string[], io: CliIo): Promise<number> 
   }
   if (models.length === 0) {
     io.stderr('No chat models installed.\n\n')
-    io.stderr('  Download one in the Atomic Chat desktop app, or serve a\n')
+    io.stderr('  Download one in the EitnyChat desktop app, or serve a\n')
     io.stderr('  HuggingFace GGUF repo directly:\n\n')
     io.stderr('    atomic-chat-cli serve <owner>/<repo>\n')
     return 0

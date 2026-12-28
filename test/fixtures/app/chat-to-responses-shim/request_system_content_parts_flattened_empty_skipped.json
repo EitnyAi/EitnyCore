@@ -6,7 +6,7 @@
         "reasoning.encrypted_content"
       ],
       "input": [],
-      "instructions": "Answer the user directly in Atomic Chat. Keep replies focused and flag uncertainty. You can call the tools listed for this turn and no others. If none are available, reply in text.\n\nab",
+      "instructions": "Answer the user directly in EitnyChat. Keep replies focused and flag uncertainty. You can call the tools listed for this turn and no others. If none are available, reply in text.\n\nab",
       "model": "gpt-5.4",
       "parallel_tool_calls": true,
       "prompt_cache_key": "session-fixture",

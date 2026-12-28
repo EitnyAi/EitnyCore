@@ -513,5 +513,5 @@ export const MUSE_CLI_REFUSAL = [
   '`/muse-code/models` catalogue Muse requires at startup. `launch` runs a',
   'bare llama-server, which does not.',
   '',
-  'Start the server in Atomic Chat, then use Integrations → Muse Code.',
+  'Start the server in EitnyChat, then use Integrations → Muse Code.',
 ]

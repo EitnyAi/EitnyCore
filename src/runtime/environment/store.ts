@@ -141,7 +141,7 @@ const DEFAULT_LOCK_RETRY_MS = 50
 const busy = (): AtomicCoreError =>
   new AtomicCoreError(
     'MANAGED_OPERATION_CONFLICT',
-    'Another Atomic Chat process is changing the managed runtime; try again in a moment.'
+    'Another EitnyChat process is changing the managed runtime; try again in a moment.'
   )
 
 /**

@@ -97,7 +97,7 @@ export interface ManagedEnvironment {
   host: LinuxHost
   /** `process.arch`, or `x64` on the Windows test machine (which stands in for a Windows x64 PC). */
   arch: string
-  /** Windows only: what the `tensorrt-llm` provider reaches Atomic Chat's WSL distribution through. */
+  /** Windows only: what the `tensorrt-llm` provider reaches EitnyChat's WSL distribution through. */
   windows?: WindowsManagedContext
 }
 

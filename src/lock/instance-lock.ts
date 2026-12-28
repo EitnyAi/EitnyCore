@@ -275,7 +275,7 @@ export function alreadyRunning(record: LockRecord, verdict: 'match' | 'unknown')
   const proof = verdict === 'match' ? 'confirmed' : 'could not be disproven'
   return new AtomicCoreError(
     'CORE_ALREADY_RUNNING',
-    'Another Atomic Chat core already owns this data folder.',
+    'Another EitnyChat core already owns this data folder.',
     `pid ${record.pid} (${proof}), instance ${record.instance_id}, control ${where}`
   )
 }
@@ -402,7 +402,7 @@ export async function waitForPublishedOwner(
         state.kind === 'owned'
           ? `owner pid ${state.record.pid} did not publish a control port in time`
           : `no live owner appeared (${state.kind})`
-      throw new AtomicCoreError('CORE_START_FAILED', 'The Atomic Chat core did not become ready.', detail)
+      throw new AtomicCoreError('CORE_START_FAILED', 'The EitnyChat core did not become ready.', detail)
     }
     await sleep(options.pollMs ?? 25)
   }

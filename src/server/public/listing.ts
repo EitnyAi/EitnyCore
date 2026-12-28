@@ -164,7 +164,7 @@ export function museCatalogEntry(modelId: string, ownedBy: string, facts: MuseFa
         limit: { context, output: facts.output ?? MUSE_OUTPUT_LIMIT },
         options: { include: [], temperature: 0.9, top_p: 0.9 },
         variants: {},
-        description: `${modelId} via Atomic Chat`,
+        description: `${modelId} via EitnyChat`,
         cost: { input: '0', output: '0', cached: '0', currency: 'USD' },
       },
     },

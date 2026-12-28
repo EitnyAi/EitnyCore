@@ -9,8 +9,6 @@ name: release
 # package.json version at a branch head and creates the tag. A published version is never
 # replaced: the app pins it and checks its checksums, so a second run for it fails.
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
     inputs:
       maintenance:
@@ -149,7 +147,7 @@ jobs:
           name: atomic-chat-core-binaries
           path: release/
 
-      # The npm package (`@atomic-chat/core`) the server CLI embeds. Published only when the
+      # The npm package (`@eitnyai/core`) the server CLI embeds. Published only when the
       # NPM_TOKEN secret is set; `prepublishOnly` rebuilds dist/ from this checkout.
       - name: Publish to npm
         if: env.HAS_NPM_TOKEN == 'true'

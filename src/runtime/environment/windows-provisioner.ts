@@ -1,11 +1,11 @@
 /**
  * The Windows host recipe behind `EnvironmentService` (change `add-tensorrt-llm-windows`; spec
  * `wsl-runtime-environment`): what a setup and a removal of a managed engine do on Windows, where the
- * engine runs in a WSL distribution Atomic Chat imports and owns — one method per effect the reducer
+ * engine runs in a WSL distribution EitnyChat imports and owns — one method per effect the reducer
  * (`state.ts`) can ask for, like the Linux provisioner, over the same descriptor, installations and
  * operation machinery.
  *
- * - **probe** reads Windows (`probeWindowsHost`), Atomic Chat's own environment record, and — when its
+ * - **probe** reads Windows (`probeWindowsHost`), EitnyChat's own environment record, and — when its
  *   distribution is registered — the guest as a Linux host (`guest-host.ts`, design D1), and judges
  *   them (`assessWindowsHost`) against the descriptor and the Windows environment manifest. An
  *   environment that exists keeps the manifest it was imported by (spec "Окружение Windows закрепляет
@@ -151,7 +151,7 @@ export interface WindowsProvisionerDeps {
   /** What the forwarding check reaches the guest's test listener from Windows with; the global `fetch` by default. */
   fetch?: typeof fetch
   /**
-   * Keeps Atomic Chat's distribution running while a step of an operation works in it (design D8):
+   * Keeps EitnyChat's distribution running while a step of an operation works in it (design D8):
    * every effect below holds it, and lets go when done. Absent: nothing is held (tests, and a core
    * that has no distribution yet keeps nothing).
    */
@@ -165,7 +165,7 @@ const ZERO_DIGEST: Sha256Digest = `sha256:${'0'.repeat(64)}`
 /** Checkpoints at which part or all of the engine image is already in the guest's layer store. */
 const PULL_PHASES: readonly string[] = ['pulling-image', 'verifying', 'activating']
 /**
- * The image platform of Atomic Chat's distribution: the machine's own architecture, which is also the
+ * The image platform of EitnyChat's distribution: the machine's own architecture, which is also the
  * architecture of the rootfs its manifest imports (`windows.json` x86_64, `windows-arm64.json`
  * aarch64). An x86_64 constant here pulled the amd64 GPU-check image onto Windows on Arm, where its
  * `nvidia-smi` cannot run (NVIDIA RTX Spark N1X, 2026-10-06). Another architecture never gets this
@@ -488,7 +488,7 @@ export function createWindowsProvisioner(deps: WindowsProvisionerDeps): Environm
   }
 
   /**
-   * Import Atomic Chat's own distribution (D9): the rootfs downloaded and checked against the manifest's
+   * Import EitnyChat's own distribution (D9): the rootfs downloaded and checked against the manifest's
    * sha256 before it is used, the record written before `wsl --import` — so a core that dies mid-import
    * still knows the name is ours — the download deleted afterwards, the user's default put back.
    */
@@ -556,7 +556,7 @@ export function createWindowsProvisioner(deps: WindowsProvisionerDeps): Environm
     const distribution = seen.guest?.facts.distribution
     if (distribution === null || distribution === undefined || distribution.family !== 'apt') {
       throw blocked(
-        'The Atomic Chat distribution is not the Ubuntu it was imported as.',
+        'The EitnyChat distribution is not the Ubuntu it was imported as.',
         'distribution-not-in-recipe'
       )
     }
@@ -620,7 +620,7 @@ export function createWindowsProvisioner(deps: WindowsProvisionerDeps): Environm
     if (result.code !== 0 || !result.stdout.includes(gpu.gpu_id)) {
       throw new AtomicCoreError(
         'MANAGED_PREREQUISITE_BLOCKED',
-        `The GPU ${gpu.name} is not visible inside a container in the Atomic Chat distribution: the NVIDIA Container Toolkit did not pass it through. The engine image was not downloaded.`,
+        `The GPU ${gpu.name} is not visible inside a container in the EitnyChat distribution: the NVIDIA Container Toolkit did not pass it through. The engine image was not downloaded.`,
         [
           `gpu=${gpu.gpu_id}`,
           `exit=${String(result.code)}`,
@@ -631,11 +631,11 @@ export function createWindowsProvisioner(deps: WindowsProvisionerDeps): Environm
     }
   }
 
-  /** Atomic Chat's own distribution, as its record names it; no record is no environment. */
+  /** EitnyChat's own distribution, as its record names it; no record is no environment. */
   const ownTransport = async (): Promise<WslDistributionTransport> => {
     const environment = await deps.records.read()
     if (environment === null) {
-      throw blocked('The Atomic Chat distribution is not set up on this computer.', 'no-distribution')
+      throw blocked('The EitnyChat distribution is not set up on this computer.', 'no-distribution')
     }
     return wsl.distribution(environment.distribution.name)
   }
@@ -720,7 +720,7 @@ export function createWindowsProvisioner(deps: WindowsProvisionerDeps): Environm
       }
       changes.unshift({
         code: 'unregister-distribution',
-        text: `Remove Atomic Chat’s WSL distribution "${environment.distribution.name}" (wsl --unregister) and everything in it, freeing its disk image in ${environment.distribution.path}. Your other distributions are not touched.`,
+        text: `Remove EitnyChat’s WSL distribution "${environment.distribution.name}" (wsl --unregister) and everything in it, freeing its disk image in ${environment.distribution.path}. Your other distributions are not touched.`,
         params: {
           name: environment.distribution.name,
           path: environment.distribution.path,
@@ -874,7 +874,7 @@ export function createWindowsProvisioner(deps: WindowsProvisionerDeps): Environm
         const seen = await look()
         if (seen.foreign) {
           throw blocked(
-            `A WSL distribution named "${seen.distribution.name}" exists that Atomic Chat did not create; it is not used or changed.`,
+            `A WSL distribution named "${seen.distribution.name}" exists that EitnyChat did not create; it is not used or changed.`,
             'foreign-distribution'
           )
         }
@@ -928,7 +928,7 @@ export function createWindowsProvisioner(deps: WindowsProvisionerDeps): Environm
           const docker = seen.guest?.facts.docker
           if (docker === undefined || !docker.daemon_reachable || !docker.gpu_runtime) {
             throw blocked(
-              'Docker in the Atomic Chat distribution does not answer with a GPU runtime.',
+              'Docker in the EitnyChat distribution does not answer with a GPU runtime.',
               'docker-unreachable'
             )
           }
@@ -940,7 +940,7 @@ export function createWindowsProvisioner(deps: WindowsProvisionerDeps): Environm
         if (!(await imagePresent(transport, image))) {
           throw new AtomicCoreError(
             'MANAGED_IDENTITY_MISMATCH',
-            'The engine image in the Atomic Chat distribution does not carry the digest the descriptor pins.',
+            'The engine image in the EitnyChat distribution does not carry the digest the descriptor pins.',
             `${image.repository}@${image.digest}`
           )
         }

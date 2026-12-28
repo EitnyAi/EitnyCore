@@ -190,7 +190,7 @@ describe('processName', () => {
     expect(
       await processName(7, {
         platform: 'darwin',
-        run: async () => '/Applications/Atomic Chat.app/Contents/MacOS/cloudflared\n',
+        run: async () => '/Applications/EitnyChat.app/Contents/MacOS/cloudflared\n',
       })
     ).toBe('cloudflared')
     expect(await processName(7, { platform: 'win32', run: async () => 'cloudflared\r\n' })).toBe(

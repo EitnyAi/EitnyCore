@@ -185,7 +185,7 @@ export interface ManagedTextLifecycleDeps {
    */
   containerUser?: ContainerUser
   /**
-   * Windows (change `add-tensorrt-llm-windows`, design D8): what keeps Atomic Chat's WSL distribution
+   * Windows (change `add-tensorrt-llm-windows`, design D8): what keeps EitnyChat's WSL distribution
    * running while a model loads or is loaded, and says when it stopped under one. Absent on Linux.
    */
   keeper?: SessionKeeper
@@ -208,7 +208,7 @@ class ForwardingFailure extends Error {
 const wslStoppedError = (): AtomicCoreError =>
   new AtomicCoreError(
     'MODEL_LOAD_FAILED',
-    'The Atomic Chat WSL distribution stopped (wsl --shutdown, or the WSL VM ended), and the model with it. Load it again to start it.',
+    'The EitnyChat WSL distribution stopped (wsl --shutdown, or the WSL VM ended), and the model with it. Load it again to start it.',
     'wsl-stopped'
   )
 

@@ -26,7 +26,7 @@ async function request(messages, overrides = {}) {
   return res
 }
 
-test('Maya answers through the public Atomic Engine route', { skip: !enabled }, async () => {
+test('Maya answers through the public Eitny Engine route', { skip: !enabled }, async () => {
   const models = await (await fetch(url + '/models')).json()
   assert.ok(models.data.some((m) => m.id === model))
   const reply = await (await request([user('What is 2+2?')])).json()

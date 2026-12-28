@@ -3,7 +3,7 @@
  * runtime` is the only recipe: pure step builders in `install-container-runtime.ts`, the request and
  * result file protocol in `request-file.ts`, the run itself in `executor.ts` over injected I/O, and
  * the real I/O for a root process in `executor-io.ts`. Both the core binary (`host-step exec`) and
- * `atc host-step exec` call `executeHostStep` from here, through `@atomic-chat/core/host`.
+ * `atc host-step exec` call `executeHostStep` from here, through `@eitnyai/core/host`.
  *
  * Public API of this module is exported from this file only.
  */

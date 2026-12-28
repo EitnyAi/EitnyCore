@@ -1160,7 +1160,7 @@ describe('tensorrt-llm on Windows x64 (change add-tensorrt-llm-windows, task 2.8
   }
   const GUEST = '/var/lib/atomic-chat/scopes/k1'
 
-  /** A Windows machine with Atomic Chat's distribution (or none yet), in memory. */
+  /** A Windows machine with EitnyChat's distribution (or none yet), in memory. */
   const windowsContext = (
     imported: boolean,
     meminfo = 'MemTotal: 16000000 kB\nMemAvailable: 15000000 kB\n'

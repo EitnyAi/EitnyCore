@@ -84,7 +84,7 @@ export async function serveCommand(argv: string[], io: CliIo): Promise<number> {
     provider !== 'atomic-engine' &&
     (values.dspark !== undefined || values.vision !== undefined || Object.keys(mayaOptions).length)
   )
-    throw new AtomicCoreError('INVALID_ARGUMENT', 'DeepSeek flags require Atomic Engine.')
+    throw new AtomicCoreError('INVALID_ARGUMENT', 'DeepSeek flags require Eitny Engine.')
   if (provider === 'mlx' || provider === 'foundation-models')
     return serveSidecar(provider, values, positionals, layout, io)
   if (
@@ -100,7 +100,7 @@ export async function serveCommand(argv: string[], io: CliIo): Promise<number> {
   )
     throw new AtomicCoreError(
       'INVALID_ARGUMENT',
-      'Atomic Engine serves an installed model ID with its pinned build and model files.'
+      'Eitny Engine serves an installed model ID with its pinned build and model files.'
     )
   const registry = new ModelRegistry(layout, provider)
   const modelPath = pathValue(values['model-path'], io.cwd)
@@ -112,7 +112,7 @@ export async function serveCommand(argv: string[], io: CliIo): Promise<number> {
   if (!modelPath && looksLikeHfRepo(modelId) && !(await registry.find(modelId))) {
     throw new AtomicCoreError(
       'MODEL_NOT_FOUND',
-      `${modelId} is not on disk. Download the model first (in the Atomic Chat app or with \`atc\`), ` +
+      `${modelId} is not on disk. Download the model first (in the EitnyChat app or with \`atc\`), ` +
         'then serve it by its id or with --model-path.',
       modelId
     )

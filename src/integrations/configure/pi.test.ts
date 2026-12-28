@@ -105,7 +105,7 @@ describe('configurePi', () => {
     home = await makeAgentHome()
     await home.seed(MODELS, '{"providers": {"atomic": "hand-written"}}')
     await configurePi(agentInput(home.fs))
-    expect(JSON.parse((await home.read(MODELS)) ?? '').providers.atomic.name).toBe('Atomic Chat')
+    expect(JSON.parse((await home.read(MODELS)) ?? '').providers.atomic.name).toBe('EitnyChat')
     expect(JSON.parse((await home.read(`${MODELS}.atomic-chat-backup.json`)) ?? '').previous).toEqual({
       providers: { atomic: 'hand-written' },
     })

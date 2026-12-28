@@ -3,7 +3,7 @@ import type { FailureObserver } from '../contracts/index.js'
  * Remote access: a Cloudflare quick tunnel in front of the Local API Server.
  *
  * `cloudflared` gives the OpenAI-compatible API a temporary public `https://<words>.trycloudflare.com`
- * address, so another Atomic Chat, an SDK or a coding agent can use this machine's models from
+ * address, so another EitnyChat, an SDK or a coding agent can use this machine's models from
  * anywhere. No account, no domain, a new URL on every start.
  *
  * Shape of the code:

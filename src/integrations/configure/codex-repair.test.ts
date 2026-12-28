@@ -21,15 +21,15 @@ const BACKUP = '.codex/config.toml.atomic-chat-backup'
 // `head + "\n" + user.trim() + "\n" + tail`, the core one kept the user's leading blank lines.
 const HEAD = `${BEGIN}\nmodel = "AtomicChat/Qwen3.5-9B-GGUF"\nmodel_provider = "atomic"\n${END}\n`
 const TAIL =
-  `${BEGIN}\n[model_providers.atomic]\nname = "Atomic Chat"\nbase_url = "http://127.0.0.1:1337/v1"\n` +
+  `${BEGIN}\n[model_providers.atomic]\nname = "EitnyChat"\nbase_url = "http://127.0.0.1:1337/v1"\n` +
   `env_key = "ATOMIC_CHAT_API_KEY"\n${END}\n`
-const KEYLESS_TAIL = `${BEGIN}\n[model_providers.atomic]\nname = "Atomic Chat"\nbase_url = "http://h/v1"\n${END}\n`
+const KEYLESS_TAIL = `${BEGIN}\n[model_providers.atomic]\nname = "EitnyChat"\nbase_url = "http://h/v1"\n${END}\n`
 // V1: one region at the end, the provider table and a `[profiles.atomic]` that named it.
 const V1_REGION =
-  `${BEGIN}\n[model_providers.atomic]\nname = "Atomic Chat"\nbase_url = "http://127.0.0.1:1337/v1"\n\n` +
+  `${BEGIN}\n[model_providers.atomic]\nname = "EitnyChat"\nbase_url = "http://127.0.0.1:1337/v1"\n\n` +
   `[profiles.atomic]\nmodel = "AtomicChat/Gemma-4"\nmodel_provider = "atomic"\n${END}\n`
 
-/** The incident: the user's own root `model`, so the file as Atomic Chat left it had it twice. */
+/** The incident: the user's own root `model`, so the file as EitnyChat left it had it twice. */
 const USER = 'model = "gpt-5.5"\napproval_policy = "on-request"\n\n[mcp_servers.docs]\ncommand = "docs-mcp"\n'
 const INCIDENT = `${HEAD}\n${USER.trim()}\n${TAIL}`
 
@@ -142,19 +142,19 @@ describe('planCodexConfigRepair', () => {
     [
       'a marker inside a line',
       `# was: ${BEGIN}\n${HEAD}`,
-      /line 1 has an Atomic Chat marker inside other text/,
+      /line 1 has an EitnyChat marker inside other text/,
     ],
-    ['an indented marker', `  ${BEGIN}\nmodel = "m"\n${END}\n`, /line 1 has an Atomic Chat marker/],
-    ['a marker with trailing text', `${HEAD}${END} \n`, /line 5 has an Atomic Chat marker/],
+    ['an indented marker', `  ${BEGIN}\nmodel = "m"\n${END}\n`, /line 1 has an EitnyChat marker/],
+    ['a marker with trailing text', `${HEAD}${END} \n`, /line 5 has an EitnyChat marker/],
     [
       'a marker with a second \\r',
       `${HEAD}${BEGIN}\r\r\nmodel = "m"\n${END}\n`,
-      /line 5 has an Atomic Chat marker/,
+      /line 5 has an EitnyChat marker/,
     ],
     [
       'an unknown key in a block',
       `${BEGIN}\nmodel = "m"\napproval_policy = "never"\n${END}\n`,
-      /block 1 \(lines 1–4\) has settings Atomic Chat never writes/,
+      /block 1 \(lines 1–4\) has settings EitnyChat never writes/,
     ],
     [
       'invalid TOML in a block',
@@ -179,7 +179,7 @@ describe('planCodexConfigRepair', () => {
     const reason = plan.kind === 'conflict' ? plan.reason : ''
     expect(reason).toMatch(
       new RegExp(
-        `^${PATH} would still not be valid TOML after removing Atomic Chat's settings: ` +
+        `^${PATH} would still not be valid TOML after removing EitnyChat's settings: ` +
           'Invalid TOML document: [^(]+ \\(line 7\\)\\.'
       )
     )
@@ -187,7 +187,7 @@ describe('planCodexConfigRepair', () => {
     // An error at the very end has no line of the file to point at.
     expect(planCodexConfigRepair(`x = [\n${KEYLESS_TAIL}`, PATH)).toMatchObject({
       reason: expect.stringMatching(
-        /not be valid TOML after removing Atomic Chat's settings: [^(]+\. Fix/
+        /not be valid TOML after removing EitnyChat's settings: [^(]+\. Fix/
       ) as unknown as string,
     })
   })
@@ -200,7 +200,7 @@ describe('planCodexConfigRepair', () => {
 })
 
 describe('recogniseLegacyRegion', () => {
-  const provider = { name: 'Atomic Chat', base_url: 'http://h/v1' }
+  const provider = { name: 'EitnyChat', base_url: 'http://h/v1' }
   it.each([
     ['the V2 head', { model: 'm', model_provider: 'atomic' }, { model: 'm', keyed: false }],
     ['a head without its provider line', { model: 'm' }, { model: 'm', keyed: false }],
@@ -236,7 +236,7 @@ describe('recogniseLegacyRegion', () => {
     ['model_providers that is not a table', { model_providers: [provider] }],
     ['a provider key we never wrote', { model_providers: { atomic: { ...provider, wire_api: 'chat' } } }],
     ['a renamed provider', { model_providers: { atomic: { ...provider, name: 'Mine' } } }],
-    ['a provider without a URL', { model_providers: { atomic: { name: 'Atomic Chat' } } }],
+    ['a provider without a URL', { model_providers: { atomic: { name: 'EitnyChat' } } }],
     ['another key variable', { model_providers: { atomic: { ...provider, env_key: 'OPENAI_API_KEY' } } }],
     ['a profile beside ours', { profiles: { atomic: { model: 'p', model_provider: 'atomic' }, mine: {} } }],
     [

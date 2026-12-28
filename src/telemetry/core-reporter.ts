@@ -77,7 +77,7 @@ export async function createCoreReporter(input: CoreReporterInput): Promise<Erro
 
 /** What the CLI prints once per data folder, the first time the core reports because nobody said no. */
 export const FIRST_RUN_NOTICE =
-  'Atomic Chat core sends anonymous crash and error reports (no prompts, file paths or personal data) ' +
+  'EitnyChat core sends anonymous crash and error reports (no prompts, file paths or personal data) ' +
   'to help fix failures. Turn them off with `atomic-chat-core telemetry off` or DO_NOT_TRACK=1.\n'
 
 /**

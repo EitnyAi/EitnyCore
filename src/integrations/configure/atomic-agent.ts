@@ -12,7 +12,7 @@
  *    mirrors where the agent would have looked with no `llm` block at all — otherwise creating the
  *    block silently repoints embeddings at the chat daemon.
  *  - `activeEmbeddingProvider` is repaired only when it is missing or dangling, and always to
- *    `local-llama`. Repairing it to US would quietly hand memory recall to Atomic Chat, which is not
+ *    `local-llama`. Repairing it to US would quietly hand memory recall to EitnyChat, which is not
  *    what Run asked for.
  *
  * With no `llm.fallback` block the agent appends `local-llama` to every chain, so a failure of ours

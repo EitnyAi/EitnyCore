@@ -21,7 +21,7 @@ import type { JsonObject, JsonValue } from './json.js'
 
 /** Shared with the app's ChatGPT route and its recorded requests. */
 export const COMPATIBILITY_INSTRUCTIONS =
-  'Answer the user directly in Atomic Chat. Keep replies focused and flag uncertainty. ' +
+  'Answer the user directly in EitnyChat. Keep replies focused and flag uncertainty. ' +
   'You can call the tools listed for this turn and no others. If none are available, reply in text.'
 
 /** The Responses API caps ids at 64 characters (bytes, as Rust counts them). */

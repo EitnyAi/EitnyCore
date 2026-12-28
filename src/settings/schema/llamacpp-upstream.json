@@ -13,7 +13,7 @@
   {
     "key": "allow_candidate_builds",
     "title": "Allow unverified llama.cpp builds",
-    "description": "Offer llama.cpp releases Atomic Chat has not verified yet. Off by default: only verified builds are recommended and offered as updates.",
+    "description": "Offer llama.cpp releases EitnyChat has not verified yet. Off by default: only verified builds are recommended and offered as updates.",
     "controllerType": "checkbox",
     "controllerProps": {
       "value": false
@@ -22,7 +22,7 @@
   {
     "key": "mtp",
     "title": "Enable MTP (Multi-Token Prediction)",
-    "description": "Speed up generation with a compatible MTP head. Atomic Chat uses a built-in or matching downloaded head when available. Requires an MTP-capable llama.cpp backend and is mutually exclusive with DFlash.",
+    "description": "Speed up generation with a compatible MTP head. EitnyChat uses a built-in or matching downloaded head when available. Requires an MTP-capable llama.cpp backend and is mutually exclusive with DFlash.",
     "controllerType": "checkbox",
     "controllerProps": {
       "value": false
@@ -31,7 +31,7 @@
   {
     "key": "dflash",
     "title": "Enable DFlash (multi-layer draft speculative decoding)",
-    "description": "Speed up generation with a compatible DFlash draft model. Atomic Chat offers a matching draft download when available. Requires a DFlash-capable llama.cpp backend and is mutually exclusive with MTP. [Browse Atomic Chat DFlash models](https://huggingface.co/collections/AtomicChat/dflash-speculative-drafts).",
+    "description": "Speed up generation with a compatible DFlash draft model. EitnyChat offers a matching draft download when available. Requires a DFlash-capable llama.cpp backend and is mutually exclusive with MTP. [Browse EitnyChat DFlash models](https://huggingface.co/collections/AtomicChat/dflash-speculative-drafts).",
     "controllerType": "checkbox",
     "controllerProps": {
       "value": false
@@ -172,7 +172,7 @@
   {
     "key": "fit_ctx",
     "title": "Fit Minimum Context Size",
-    "description": "Minimum context size (tokens) that can be set by --fit option. At the default 4096, Atomic Chat raises it on a discrete GPU to the largest window the card holds with up to a quarter of the model in system RAM. (env: LLAMA_ARG_FIT_CTX)",
+    "description": "Minimum context size (tokens) that can be set by --fit option. At the default 4096, EitnyChat raises it on a discrete GPU to the largest window the card holds with up to a quarter of the model in system RAM. (env: LLAMA_ARG_FIT_CTX)",
     "controllerType": "input",
     "controllerProps": {
       "value": 4096,

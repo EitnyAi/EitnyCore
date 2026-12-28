@@ -51,7 +51,7 @@ export interface TurboquantRelease {
   published_at?: string
   commit?: string
   prerelease?: boolean
-  /** Minimum Atomic Chat version that can run this build; absent = any. */
+  /** Minimum EitnyChat version that can run this build; absent = any. */
   min_app_version?: string
   title?: string
   highlights?: string[]

@@ -12,8 +12,8 @@
 export const CUDA13_TURING_PTX_STDERR = [
   'ggml_cuda_init: found 1 CUDA devices:',
   '  Device 0: NVIDIA GeForce GTX 1660 SUPER, compute capability 7.5, VMM: yes',
-  'load_backend: loaded CUDA backend from C:\\Users\\u\\AppData\\Roaming\\Atomic Chat\\data\\llamacpp-upstream\\backends\\b12019\\win-cuda-13.3-x64\\ggml-cuda.dll',
-  "load_model: loading model 'C:\\Users\\u\\AppData\\Roaming\\Atomic Chat\\data\\llamacpp\\models\\demo\\model.gguf'",
+  'load_backend: loaded CUDA backend from C:\\Users\\u\\AppData\\Roaming\\EitnyChat\\data\\llamacpp-upstream\\backends\\b12019\\win-cuda-13.3-x64\\ggml-cuda.dll',
+  "load_model: loading model 'C:\\Users\\u\\AppData\\Roaming\\EitnyChat\\data\\llamacpp\\models\\demo\\model.gguf'",
   'CUDA error: the provided PTX was compiled with an unsupported toolchain.',
   '  current device: 0, in function ggml_cuda_kernel_can_use_pdl at D:\\a\\llama.cpp\\llama.cpp\\ggml\\src\\ggml-cuda\\common.cuh:1071',
   '  cudaFuncGetAttributes(&attr, kernel)',

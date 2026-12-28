@@ -624,7 +624,7 @@ export interface ControlServerDeps {
   /**
    * `GET /managed-models/location` (spec `managed-model-store`, "Core сообщает расположение
    * хранилища"): where clients put the managed engines' models and how much room is left. Absent where
-   * no managed provider is offered; `MANAGED_ADAPTER_UNAVAILABLE` on Windows before Atomic Chat's
+   * no managed provider is offered; `MANAGED_ADAPTER_UNAVAILABLE` on Windows before EitnyChat's
    * distribution exists.
    */
   managedModelLocation?: () => Promise<ManagedModelLocation>

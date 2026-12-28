@@ -204,7 +204,7 @@ export function atomicBuildKey(tag: string) {
 
 export function parseAtomicManifest(raw: unknown): AtomicManifest {
   if (!record(raw) || raw.schema_version !== 1 || !Array.isArray(raw.releases))
-    throw new Error('Invalid Atomic Engine manifest.')
+    throw new Error('Invalid Eitny Engine manifest.')
   const releases: AtomicRelease[] = []
   const tags = new Set<string>()
   for (const r of raw.releases) {
@@ -215,11 +215,11 @@ export function parseAtomicManifest(raw: unknown): AtomicManifest {
       tags.has(r.tag) ||
       !Number.isSafeInteger(r.adapter_version)
     )
-      throw new Error('Invalid Atomic Engine release.')
+      throw new Error('Invalid Eitny Engine release.')
     tags.add(r.tag)
     if (r.adapter_version !== 2 && r.adapter_version !== 3 && r.adapter_version !== 4) continue
     if (typeof r.minimum_core_version !== 'string' || !/^\d+\.\d+\.\d+$/.test(r.minimum_core_version))
-      throw new Error('Invalid minimum Atomic Engine core version.')
+      throw new Error('Invalid minimum Eitny Engine core version.')
     if (compareVersion(r.minimum_core_version, CORE_VERSION) > 0) continue
     if (
       !Array.isArray(r.variants) ||
@@ -227,7 +227,7 @@ export function parseAtomicManifest(raw: unknown): AtomicManifest {
       !r.variants.every((v) => validVariant(v, Number(r.adapter_version))) ||
       new Set(r.variants.map((v) => v.target)).size !== r.variants.length
     )
-      throw new Error('Invalid Atomic Engine variant.')
+      throw new Error('Invalid Eitny Engine variant.')
     releases.push({
       tag: r.tag,
       adapter_version: r.adapter_version,
@@ -238,12 +238,12 @@ export function parseAtomicManifest(raw: unknown): AtomicManifest {
   releases.sort((a, b) => compareVersion(b.tag, a.tag))
   const manifest: AtomicManifest = { schema_version: 1, releases }
   if (raw.extra_weight_layouts !== undefined) {
-    if (!Array.isArray(raw.extra_weight_layouts)) throw new Error('Invalid Atomic Engine weight layouts.')
+    if (!Array.isArray(raw.extra_weight_layouts)) throw new Error('Invalid Eitny Engine weight layouts.')
     manifest.extra_weight_layouts = []
     const seen = new Set<string>()
     for (const layout of raw.extra_weight_layouts) {
       if (!record(layout) || typeof layout.tag !== 'string' || !tags.has(layout.tag))
-        throw new Error('Unknown Atomic Engine release for weight layout.')
+        throw new Error('Unknown Eitny Engine release for weight layout.')
       const release = releases.find((r) => r.tag === layout.tag)
       if (!release) continue
       const { tag, targets, model_id, weights } = layout
@@ -256,7 +256,7 @@ export function parseAtomicManifest(raw: unknown): AtomicManifest {
         !weights.length ||
         !weights.every(pin)
       )
-        throw new Error('Invalid Atomic Engine weight layout.')
+        throw new Error('Invalid Eitny Engine weight layout.')
       for (const target of targets) {
         const variant = release.variants.find((v) => v.target === target)
         const quant = variant?.quants.find((q) => q.model_id === model_id)
@@ -269,18 +269,18 @@ export function parseAtomicManifest(raw: unknown): AtomicManifest {
           quant.weights.map((p) => p.sha256).join(',') === digests ||
           seen.has(key)
         )
-          throw new Error('Invalid or conflicting Atomic Engine weight layout.')
+          throw new Error('Invalid or conflicting Eitny Engine weight layout.')
         seen.add(key)
       }
       manifest.extra_weight_layouts.push({ tag, targets, model_id, weights })
     }
   }
   if (raw.extra_quants === undefined) return manifest
-  if (!Array.isArray(raw.extra_quants)) throw new Error('Invalid Atomic Engine extra quants.')
+  if (!Array.isArray(raw.extra_quants)) throw new Error('Invalid Eitny Engine extra quants.')
   manifest.extra_quants = []
   for (const group of raw.extra_quants) {
     if (!record(group) || typeof group.tag !== 'string' || !tags.has(group.tag))
-      throw new Error('Unknown Atomic Engine release for extra quants.')
+      throw new Error('Unknown Eitny Engine release for extra quants.')
     const release = releases.find((r) => r.tag === group.tag)
     if (!release) continue // A newer adapter or Core is required.
     const { targets, quants } = group
@@ -291,7 +291,7 @@ export function parseAtomicManifest(raw: unknown): AtomicManifest {
       !Array.isArray(quants) ||
       !quants.length
     )
-      throw new Error('Invalid Atomic Engine extra quants.')
+      throw new Error('Invalid Eitny Engine extra quants.')
     for (const target of targets) {
       const variant = release.variants.find((v) => v.target === target)
       const previous = manifest.extra_quants
@@ -305,7 +305,7 @@ export function parseAtomicManifest(raw: unknown): AtomicManifest {
           release.adapter_version
         )
       )
-        throw new Error('Invalid or conflicting Atomic Engine extra quants.')
+        throw new Error('Invalid or conflicting Eitny Engine extra quants.')
     }
     manifest.extra_quants.push({ tag: release.tag, targets, quants })
   }
@@ -371,14 +371,14 @@ export const atomicEngineDescriptor: EngineDescriptor<AtomicManifest> = {
       backend_id: null,
       ladder: [],
       reason: m?.releases.length
-        ? 'No Atomic Engine build supports this hardware.'
-        : 'Awaiting an Atomic Engine release.',
+        ? 'No Eitny Engine build supports this hardware.'
+        : 'Awaiting an Eitny Engine release.',
     }
   },
   archives(m, id, selected) {
     const r = selected?.atomicRelease ?? m.releases[0],
       v = r?.variants.find((v) => v.target === id)
-    if (!v || !r) throw new Error('Missing Atomic Engine release variant.')
+    if (!v || !r) throw new Error('Missing Eitny Engine release variant.')
     const draft = v.dflash2
     return [
       {
@@ -400,11 +400,11 @@ export const atomicEngineDescriptor: EngineDescriptor<AtomicManifest> = {
   },
   async probe(dir, ctx, id, selected, signal) {
     const v = selected?.atomicRelease?.variants.find((v) => v.target === id)
-    if (!v) throw new Error('Missing Atomic Engine variant.')
+    if (!v) throw new Error('Missing Eitny Engine variant.')
     for (const executable of [v.executable, ...(v.maya_executable ? [v.maya_executable] : [])]) {
       const actual = await realpath(join(dir, executable))
       if (relative(await realpath(dir), actual).startsWith('..') || !(await lstat(actual)).isFile())
-        throw new Error('Invalid Atomic Engine executable.')
+        throw new Error('Invalid Eitny Engine executable.')
       await access(actual, constants.X_OK)
       const probeEnvironment = await nativeLibraryEnv(actual, ctx.platform, ctx.env)
       const help = await run(actual, ['--help'], {
@@ -419,20 +419,20 @@ export const atomicEngineDescriptor: EngineDescriptor<AtomicManifest> = {
         throw error
       })
       if (!/--serve\b/.test(help.stdout + help.stderr))
-        throw new Error('Atomic Engine does not advertise --serve.')
+        throw new Error('Eitny Engine does not advertise --serve.')
       if (
         executable === v.executable &&
         v.quants.some((q) => q.runtime === 'nemochonk') &&
         (!/--nemochonk\b/.test(help.stdout + help.stderr) ||
           !/--auto(?:\s|$)/.test(help.stdout + help.stderr))
       )
-        throw new Error('Atomic Engine does not advertise Nano Auto.')
+        throw new Error('Eitny Engine does not advertise Nano Auto.')
       if (
         executable === v.executable &&
         v.quants.some((q) => q.runtime === 'nemochonk' && q.context_length > 32768) &&
         !/--context-cap(?:\s|$)/.test(help.stdout + help.stderr)
       )
-        throw new Error('Atomic Engine does not advertise Nano context negotiation.')
+        throw new Error('Eitny Engine does not advertise Nano context negotiation.')
       if (
         executable === v.maya_executable &&
         !['--dspark', '--pack-info', '--vision'].every((flag) => (help.stdout + help.stderr).includes(flag))

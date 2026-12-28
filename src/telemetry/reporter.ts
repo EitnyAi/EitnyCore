@@ -47,7 +47,7 @@ export interface ErrorReporterOptions {
   /** Where a failed send is mentioned; never back into the reporter. */
   onSendError?: ((message: string) => void) | undefined
   /**
-   * Tag keys a host sets on the reports it captures itself (Atomic Server: `component`, `operation`,
+   * Tag keys a host sets on the reports it captures itself (Eitny Server: `component`, `operation`,
    * its finite diagnostic codes). Only the core's diagnostic keys survive otherwise, and its
    * vocabulary has no word for a host's own parts. The host vouches that these values are finite; they
    * are still scrubbed and capped, and win over the core's diagnostic tags on the same key. The

@@ -23,7 +23,7 @@ const SCOPE_KEY = /^[A-Za-z0-9-]{1,64}$/
 const UNC_PREFIX = /^[\\/]{2}(wsl\.localhost|wsl\$)[\\/]([^\\/]+)(?:[\\/](.*))?$/i
 
 const outside = (path: string): AtomicCoreError =>
-  new AtomicCoreError('INVALID_ARGUMENT', 'The path is not inside the Atomic Chat distribution.', path)
+  new AtomicCoreError('INVALID_ARGUMENT', 'The path is not inside the EitnyChat distribution.', path)
 
 /** `/var/lib/atomic-chat/scopes/<key>`; the key is core's own random id, never a path segment it was given. */
 export function guestScopeRoot(scopeKey: string): string {

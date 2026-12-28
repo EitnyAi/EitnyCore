@@ -132,7 +132,7 @@ export function createEnvironmentManifestProvider<P extends EnvironmentPlatform 
           return { kind: 'available', manifest: latest.document }
         case 'too-new':
           return unavailable(
-            'The published environment manifest requires a newer version of Atomic Chat, and no earlier one is cached.',
+            'The published environment manifest requires a newer version of EitnyChat, and no earlier one is cached.',
             latest.id
           )
         case 'none':

@@ -14,7 +14,7 @@ import { createWsl, type Wsl } from '../wsl/index.js'
 import { hostExec, type HostExec } from './host-exec.js'
 import type { WindowsProbeDeps } from './windows-probe.js'
 
-/** The fixed name Atomic Chat registers its own distribution under (design D9). */
+/** The fixed name EitnyChat registers its own distribution under (design D9). */
 export const ATOMIC_CHAT_DISTRIBUTION = 'AtomicChat'
 
 export interface WindowsHost {
@@ -27,7 +27,7 @@ export interface WindowsHost {
   fileSize(path: string): Promise<number | null>
 }
 
-/** Where Atomic Chat's own distribution lives: `%LOCALAPPDATA%\AtomicChat\wsl\<name>`. */
+/** Where EitnyChat's own distribution lives: `%LOCALAPPDATA%\AtomicChat\wsl\<name>`. */
 export function distributionDirectory(localAppData: string, name: string = ATOMIC_CHAT_DISTRIBUTION): string {
   return win32.join(localAppData, 'AtomicChat', 'wsl', name)
 }

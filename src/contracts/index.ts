@@ -1,5 +1,5 @@
 /**
- * Browser-safe contracts shared with the Atomic Chat app. No `node:*` imports allowed here.
+ * Browser-safe contracts shared with the EitnyChat app. No `node:*` imports allowed here.
  */
 export * from './errors.js'
 export * from './diagnostics.js'

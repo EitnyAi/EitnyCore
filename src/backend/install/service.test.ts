@@ -1025,14 +1025,8 @@ describe('install on the PrismML provider', () => {
   )
 
   it.each([
-    ['an asset the manifest does not list', TAG, 'win-vulkan-x64', false, /not in the Atomic Chat manifest/],
-    [
-      'a companion asked for on its own',
-      TAG,
-      'win-cudart-12.4-x64',
-      false,
-      /not in the Atomic Chat manifest/,
-    ],
+    ['an asset the manifest does not list', TAG, 'win-vulkan-x64', false, /not in the EitnyChat manifest/],
+    ['a companion asked for on its own', TAG, 'win-cudart-12.4-x64', false, /not in the EitnyChat manifest/],
     ['a withdrawn release', TAG, 'linux-cpu-x64', true, /withdrawn/],
   ])('refuses %s before downloading', async (_label, tag, backend, withdrawn, message) => {
     const downloader = fakeDownloader()

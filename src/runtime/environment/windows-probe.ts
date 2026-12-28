@@ -4,7 +4,7 @@
  * изменений на машине").
  *
  * Windows never adopts the user's own container setup: the engine runs inside a WSL distribution
- * Atomic Chat imports and owns, so this probe answers a narrower question than Linux's — can this
+ * EitnyChat imports and owns, so this probe answers a narrower question than Linux's — can this
  * machine host one, what has to be turned on first, and is ours already there. What happens inside
  * that distribution is the Linux probe's job, run in the guest (`guest-host.ts`, design D1).
  *

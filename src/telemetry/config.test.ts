@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BAKED_TELEMETRY, CORE_SENTRY_DSN, isTestRun, resolveTelemetryConfig } from './config.js'
+import { BAKED_TELEMETRY, isTestRun, resolveTelemetryConfig } from './config.js'
 
 const DSN = 'https://key@o1.ingest.us.sentry.io/42'
 
@@ -18,14 +18,13 @@ describe('isTestRun', () => {
 })
 
 describe('resolveTelemetryConfig', () => {
-  it("reports to the core's own project from any build, as `source` unless the release says otherwise", () => {
-    const config = resolveTelemetryConfig({ baked: {}, env: {}, version: '0.3.0' })
-    expect(config?.dsn.dsn).toBe(CORE_SENTRY_DSN)
-    expect(config?.dsn.projectId).toBe('4512125097476096')
-    expect(config).toMatchObject({ environment: 'source', release: 'atomic-chat-core@0.3.0' })
+  it('reports nowhere from any build that was given no DSN', () => {
+    expect(resolveTelemetryConfig({ baked: {}, env: {}, version: '0.3.0' })).toBeNull()
+    const baked = { environment: 'production', gitSha: '97a1e50f00ddeadbeef' }
+    expect(resolveTelemetryConfig({ baked, env: {}, version: '0.3.0' })).toBeNull()
   })
 
-  it('never uses the built-in project under a test runner, but honours an explicit DSN there', () => {
+  it('stays silent under a test runner, but honours an explicit DSN there', () => {
     expect(resolveTelemetryConfig({ baked: {}, env: { VITEST: 'true' }, version: '1' })).toBeNull()
     expect(resolveTelemetryConfig({ baked: {}, env: { NODE_ENV: 'test' }, version: '1' })).toBeNull()
     expect(resolveTelemetryConfig({ baked: {}, env: {}, version: '1', testRun: true })).toBeNull()

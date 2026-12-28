@@ -162,7 +162,7 @@ const ENGINE_LABELS: Record<EngineBuildId, string> = {
   'foundry-local': 'Foundry Local',
   'litert-lm': 'LiteRT-LM',
   'fastflowlm': 'FastFlowLM',
-  'atomic-engine': 'Atomic Engine',
+  'atomic-engine': 'Eitny Engine',
   'strata': 'Strata',
   'splash': 'Splash',
   'geniex': 'GenieX',
@@ -317,7 +317,7 @@ export class EngineBuildsService {
       target.atomicRelease &&
       builds.some((b) => b.tag === tag && !isDeepStrictEqual(b.atomicRelease, target.atomicRelease))
     )
-      throw new AtomicCoreError('ENGINE_INSTALL_FAILED', 'Installed Atomic Engine release metadata changed.')
+      throw new AtomicCoreError('ENGINE_INSTALL_FAILED', 'Installed Eitny Engine release metadata changed.')
     const present = builds.find(
       (build) => build.tag === tag && build.backend_id === choice.backend_id && build.origin === 'downloaded'
     )

@@ -106,7 +106,7 @@ export class StrataRuntime implements LocalRuntime {
   constructor(private readonly options: Options) {}
 
   private get name() {
-    return this.options.provider === 'atomic-engine' ? 'Atomic Engine' : 'Strata'
+    return this.options.provider === 'atomic-engine' ? 'Eitny Engine' : 'Strata'
   }
 
   list(): SessionInfo[] {

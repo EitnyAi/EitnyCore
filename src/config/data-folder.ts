@@ -4,7 +4,7 @@
  *
  * The app keeps a tiny `settings.json` (`{ data_folder, autostart_preference }`) in its config dir
  * and everything else under `<data_folder>`. Two config dirs exist for historical reasons:
- * the legacy `Atomic-Chat` (Cargo package name) and the current `chat.atomic.app` (bundle id);
+ * the legacy `Eitny-Chat` (Cargo package name) and the current `chat.eitny.app` (bundle id);
  * the legacy one wins whenever it exists. The Rust CLI (`resolve_config_file_path`) only ever looks
  * at the legacy dir — the core follows the app, which is the writer.
  *
@@ -17,11 +17,11 @@ import { posix, win32 } from 'node:path'
 import { realpathSync } from 'node:fs'
 
 export const CONFIGURATION_FILE_NAME = 'settings.json'
-export const DEFAULT_APP_NAME = 'Atomic Chat'
+export const DEFAULT_APP_NAME = 'EitnyChat'
 /** Tauri bundle identifier — current config dir name. */
-export const APP_IDENTIFIER = 'chat.atomic.app'
+export const APP_IDENTIFIER = 'chat.eitny.app'
 /** Cargo package name — legacy config dir name. */
-export const LEGACY_PACKAGE_NAME = 'Atomic-Chat'
+export const LEGACY_PACKAGE_NAME = 'Eitny-Chat'
 /** Env var the core honours before any file (CLI `--data-folder` sets it too). */
 export const DATA_FOLDER_ENV = 'ATOMIC_CORE_DATA_FOLDER'
 
@@ -78,7 +78,7 @@ export function configDir(e: DataFolderEnv): string {
 
 /**
  * Where the app reads/writes `settings.json` (`get_configuration_file_path`): the legacy
- * `Atomic-Chat` dir when it exists, otherwise `chat.atomic.app`. On Linux the legacy dir is under
+ * `Eitny-Chat` dir when it exists, otherwise `chat.eitny.app`. On Linux the legacy dir is under
  * `config_dir`, elsewhere it sits beside the current one under `data_dir`.
  */
 export function resolveConfigFilePath(e: DataFolderEnv): string {
@@ -164,7 +164,7 @@ export function assertCliDataFolder(folder: string, e: DataFolderEnv): void {
   const appFolder = configured?.data_folder ?? defaultDataFolder(e)
   if ([appFolder, e.env[DATA_FOLDER_ENV]].some((path) => path && canonical(folder) === canonical(path))) {
     throw new Error(
-      'The CLI cannot use the Atomic Chat application data folder; choose a separate --data-folder.'
+      'The CLI cannot use the EitnyChat application data folder; choose a separate --data-folder.'
     )
   }
 }

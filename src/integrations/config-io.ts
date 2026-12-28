@@ -25,8 +25,8 @@ import { dirname, isAbsolute, join, resolve } from 'node:path'
 import { stringify as yamlStringify, parse as yamlParse } from 'yaml'
 import { AtomicCoreError } from '../contracts/index.js'
 
-export const ATOMIC_MANAGED_BEGIN = '# >>> Atomic Chat (managed) >>>'
-export const ATOMIC_MANAGED_END = '# <<< Atomic Chat (managed) <<<'
+export const ATOMIC_MANAGED_BEGIN = '# >>> EitnyChat (managed) >>>'
+export const ATOMIC_MANAGED_END = '# <<< EitnyChat (managed) <<<'
 
 /**
  * A filesystem rooted at the user's home directory. Writers only ever address paths relative to it,
@@ -259,7 +259,7 @@ export function parseYaml(text: string, path: string): unknown {
 // ── managed blocks ──────────────────────────────────────────────────────────────────────────────
 
 /**
- * Remove every `# >>> Atomic Chat (managed) >>> … # <<< Atomic Chat (managed) <<<` region. It strips
+ * Remove every `# >>> EitnyChat (managed) >>> … # <<< EitnyChat (managed) <<<` region. It strips
  * all of them, and — like the Rust original — it does not consume the newline after the closing
  * marker, which is why blank-line residue is expected. The DeepSeek Harness writer uses it; Codex's
  * legacy regions are removed by `configure/codex-repair.ts`, which only removes what it recognises.
@@ -289,7 +289,7 @@ export interface EnvEntry {
  * The rc-file block the five env-configured agents write (`write_marked_env_to_shell`).
  *
  * `marker` is a single comment line that opens AND closes the region — each agent has its own
- * (`# Atomic Chat - Goose Config`), so two agents never fight over one block. A line that merely
+ * (`# EitnyChat - Goose Config`), so two agents never fight over one block. A line that merely
  * *starts with* the marker toggles the region, exactly as the Rust filter does.
  *
  * Besides replacing our own block, it drops any `export <PREFIX>…` line even outside it — a safety
