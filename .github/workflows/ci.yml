@@ -191,6 +191,8 @@ jobs:
         shell: bash
         env:
           ATOMIC_LIVE: '1'
+          # The published list: the test's own default is an older one with no arm64 Linux or Windows build.
+          ATOMIC_LIVE_AUDIO_MANIFEST: https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/audiocpp-manifest.json
         # vitest directly: `npm run test:live` sets ATOMIC_LIVE inline, which cmd.exe cannot parse.
         run: |
           export ATOMIC_LIVE_UPSTREAM_BIN="$(cat "$RUNNER_TEMP/live/bin-path.txt")"
