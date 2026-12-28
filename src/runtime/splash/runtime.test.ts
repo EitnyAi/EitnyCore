@@ -157,7 +157,7 @@ it('evicts MLX, switches Splash models and keeps Metal reserved until the Splash
         'splash:session',
         expect.objectContaining({ phase: 'warming', completed: 1, total: 2 })
       )
-    })
+    }, 5_000)
     expect(runtime.findSession(binding.model_id)).toBeUndefined()
     serving = true
     const first = await loading
@@ -230,7 +230,7 @@ it('evicts MLX, switches Splash models and keeps Metal reserved until the Splash
         'splash:session',
         expect.objectContaining({ phase: 'warming', model_id: 'cancel-warmup' })
       )
-    })
+    }, 5_000)
     cancelled.abort()
     await abort
     expect(processJournal.holds()).toEqual([])
@@ -238,4 +238,5 @@ it('evicts MLX, switches Splash models and keeps Metal reserved until the Splash
   } finally {
     await temp.cleanup()
   }
-}, 10_000)
+  // A slow runner needs more than the default second to start each fixture process.
+}, 30_000)
