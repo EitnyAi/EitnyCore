@@ -1,11 +1,29 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BAKED_TELEMETRY, isTestRun, resolveTelemetryConfig } from './config.js'
 
 const DSN = 'https://key@o1.ingest.us.sentry.io/42'
 
 describe('BAKED_TELEMETRY', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.resetModules()
+  })
+
   it('is empty outside the release build', () => {
     expect(BAKED_TELEMETRY).toEqual({})
+  })
+
+  it('takes what the release build defines', async () => {
+    vi.stubGlobal('__ATOMIC_CORE_SENTRY_DSN__', DSN)
+    vi.stubGlobal('__ATOMIC_CORE_SENTRY_ENVIRONMENT__', 'production')
+    vi.stubGlobal('__ATOMIC_CORE_GIT_SHA__', '97a1e50f00ddeadbeef')
+    vi.resetModules()
+    const release = await import('./config.js')
+    expect(release.BAKED_TELEMETRY).toEqual({
+      dsn: DSN,
+      environment: 'production',
+      gitSha: '97a1e50f00ddeadbeef',
+    })
   })
 })
 
@@ -61,10 +79,15 @@ describe('resolveTelemetryConfig', () => {
     expect(config).not.toHaveProperty('dist')
   })
 
+  it('calls a build with a DSN `source` unless the release says otherwise', () => {
+    const config = resolveTelemetryConfig({ baked: { dsn: DSN }, env: {}, version: '0.3.0' })
+    expect(config).toMatchObject({ environment: 'source', release: 'atomic-chat-core@0.3.0' })
+  })
+
   it('is off in development and for a malformed DSN', () => {
     expect(
       resolveTelemetryConfig({
-        baked: {},
+        baked: { dsn: DSN },
         env: { ATOMIC_CORE_SENTRY_ENVIRONMENT: 'development' },
         version: '1',
       })
